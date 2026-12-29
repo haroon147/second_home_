@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 /**
- * Second Home logo. Uses /public/logo.png when present;
+ * Second Home logo. Uses /public/logo.jpeg when present;
  * falls back to a simple drawn mark if the image is missing.
  */
 export default function Logo({ size = 52 }) {
@@ -11,7 +11,7 @@ export default function Logo({ size = 52 }) {
   if (!failed) {
     return (
       <img
-        src="/logo.png"
+        src="/logo.jpeg"
         alt=""
         width={size}
         height={size}

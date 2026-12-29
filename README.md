@@ -28,7 +28,7 @@ npm run build    # production build in /dist
 
 ## Logo
 
-Save the logo as `public/logo.png`. It is used in the header, the footer and as the browser icon. Until the file is there, the site shows a simple drawn mark instead.
+Save the logo as `public/logo.jpeg`. It is used in the header, the footer and as the browser icon. Until the file is there, the site shows a simple drawn mark instead.
 
 ## Styling
 
