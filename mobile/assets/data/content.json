@@ -1,0 +1,1986 @@
+{
+ "clinic": {
+  "name": "Second Home",
+  "phoneDisplay": "0316 8019173",
+  "phoneHref": "tel:+923168019173",
+  "whatsapp": "923168019173",
+  "email": "[Email address]",
+  "address": {
+   "en": "House No. 1734, Street 15, Tulip Extension Block, Park View City, Lahore",
+   "ur": "مکان نمبر 1734، گلی 15، ٹیولپ ایکسٹینشن بلاک، پارک ویو سٹی، لاہور"
+  },
+  "mapQuery": "Tulip Extension Block, Park View City, Lahore",
+  "hours": [
+   {
+    "days": {
+     "en": "Monday – Saturday",
+     "ur": "پیر تا ہفتہ"
+    },
+    "time": {
+     "en": "[Timings to be confirmed]",
+     "ur": "[اوقات کی تصدیق باقی ہے]"
+    }
+   },
+   {
+    "days": {
+     "en": "Sunday",
+     "ur": "اتوار"
+    },
+    "time": {
+     "en": "[To be confirmed]",
+     "ur": "[تصدیق باقی ہے]"
+    }
+   }
+  ],
+  "slots": [
+   "09:00",
+   "10:00",
+   "11:00",
+   "12:00",
+   "14:00",
+   "15:00",
+   "16:00",
+   "17:00"
+  ],
+  "concessionDays": "[number]",
+  "social": {
+   "facebook": "#",
+   "instagram": "#",
+   "marham": "#",
+   "googleReview": "#"
+  }
+ },
+ "services": [
+  {
+   "slug": "speech-language-therapy",
+   "icon": "🗣️",
+   "color": "teal",
+   "online": true,
+   "name": {
+    "en": "Speech and language therapy",
+    "ur": "اسپیچ اور لینگویج تھراپی"
+   },
+   "short": {
+    "en": "Helping children and adults find their words, their voice and their confidence.",
+    "ur": "بچوں اور بڑوں کو الفاظ، آواز اور اعتماد ڈھونڈنے میں مدد۔"
+   },
+   "intro": {
+    "en": "Communication is how we connect with the people we love. Our speech and language therapy supports clear speech, fluent talking and understanding language, using play and everyday routines so progress carries over into home and school.",
+    "ur": "بات چیت ہی وہ ذریعہ ہے جس سے ہم اپنے پیاروں سے جڑتے ہیں۔ ہماری اسپیچ اور لینگویج تھراپی واضح بولنے، روانی سے بات کرنے اور زبان سمجھنے میں مدد دیتی ہے۔ ہم کھیل اور روزمرہ معمولات کے ذریعے کام کرتے ہیں تاکہ بہتری گھر اور اسکول تک پہنچے۔"
+   },
+   "offer": {
+    "en": [
+     "Articulation (clear speech sounds)",
+     "Stammering and fluency",
+     "Speech and language delay",
+     "Voice difficulties",
+     "Communication difficulties linked to autism, hearing loss, cerebral palsy and cleft lip/palate"
+    ],
+    "ur": [
+     "آرٹیکولیشن (آوازوں کی درست ادائیگی)",
+     "ہکلاہٹ اور روانی",
+     "بول چال اور زبان میں تاخیر",
+     "آواز کے مسائل",
+     "آٹزم، سماعت کی کمی، سیریبرل پالسی اور کٹے ہونٹ/تالو سے جڑی بات چیت کی مشکلات"
+    ]
+   },
+   "who": {
+    "en": "Children and adults",
+    "ur": "بچے اور بالغ افراد"
+   },
+   "session": {
+    "en": [
+     "A warm welcome and a few minutes of play so your child feels settled.",
+     "Focused games and activities built around the goals in their plan.",
+     "A short chat with you about what went well and what comes next.",
+     "Simple practice ideas to weave into your week at home."
+    ],
+    "ur": [
+     "گرمجوشی سے استقبال اور چند منٹ کا کھیل تاکہ بچہ پُرسکون ہو جائے۔",
+     "بچے کے پلان کے اہداف کے مطابق کھیل اور سرگرمیاں۔",
+     "آپ کے ساتھ مختصر گفتگو کہ کیا اچھا ہوا اور آگے کیا کرنا ہے۔",
+     "گھر پر ہفتے بھر کرنے کے لیے آسان مشقیں۔"
+    ]
+   },
+   "team": [
+    "maria"
+   ]
+  },
+  {
+   "slug": "developmental-psychological-assessment",
+   "icon": "🧩",
+   "color": "lavender",
+   "online": true,
+   "name": {
+    "en": "Developmental and psychological assessment",
+    "ur": "نشوونما اور نفسیاتی جانچ"
+   },
+   "short": {
+    "en": "Clear answers, a written report and a plan you can act on.",
+    "ur": "واضح جوابات، تحریری رپورٹ اور عملی لائحہ عمل۔"
+   },
+   "intro": {
+    "en": "When you have questions about how your child is developing, a careful assessment gives you clarity. We use formal and informal assessment and diagnose using DSM-5 criteria, then explain the results in plain language and agree a therapy plan with you.",
+    "ur": "جب آپ کے ذہن میں بچے کی نشوونما کے بارے میں سوالات ہوں تو ایک محتاط جانچ وضاحت فراہم کرتی ہے۔ ہم باقاعدہ اور غیر رسمی جانچ کرتے ہیں اور DSM-5 کے معیار کے مطابق تشخیص کرتے ہیں، پھر نتائج آسان زبان میں سمجھا کر آپ کے ساتھ تھراپی پلان طے کرتے ہیں۔"
+   },
+   "offer": {
+    "en": [
+     "Formal and informal assessment",
+     "Diagnosis using DSM-5 criteria",
+     "A written report",
+     "A personalised therapy plan"
+    ],
+    "ur": [
+     "باقاعدہ اور غیر رسمی جانچ",
+     "DSM-5 معیار کے مطابق تشخیص",
+     "تحریری رپورٹ",
+     "بچے کے لیے مخصوص تھراپی پلان"
+    ]
+   },
+   "who": {
+    "en": "Children with ASD, ADHD, learning disabilities, intellectual disability and developmental delay",
+    "ur": "آٹزم (ASD)، اے ڈی ایچ ڈی، سیکھنے کی مشکلات، ذہنی معذوری اور نشوونما میں تاخیر کے شکار بچے"
+   },
+   "session": {
+    "en": [
+     "We listen first: your concerns, your child’s history and daily life.",
+     "Your child takes part in play-based and structured activities.",
+     "We bring together observations, test results and what you have told us.",
+     "You receive a written report and a feedback meeting to plan next steps."
+    ],
+    "ur": [
+     "پہلے ہم سنتے ہیں: آپ کی فکریں، بچے کی ہسٹری اور روزمرہ زندگی۔",
+     "بچہ کھیل پر مبنی اور منظم سرگرمیوں میں حصہ لیتا ہے۔",
+     "ہم مشاہدات، ٹیسٹ کے نتائج اور آپ کی بتائی باتوں کو یکجا کرتے ہیں۔",
+     "آپ کو تحریری رپورٹ ملتی ہے اور اگلے اقدامات طے کرنے کے لیے فیڈ بیک ملاقات ہوتی ہے۔"
+    ]
+   },
+   "team": [
+    "maria"
+   ]
+  },
+  {
+   "slug": "aba-behaviour-therapy",
+   "icon": "🌱",
+   "color": "green",
+   "online": false,
+   "name": {
+    "en": "ABA and behaviour therapy",
+    "ur": "اے بی اے اور رویّہ جاتی تھراپی"
+   },
+   "short": {
+    "en": "Building new skills and calmer days, one small step at a time.",
+    "ur": "نئی مہارتیں اور پُرسکون دن — ایک ایک چھوٹے قدم کے ساتھ۔"
+   },
+   "intro": {
+    "en": "Behaviour is a form of communication. Our behaviour therapies help children learn useful skills, understand their feelings and handle difficult moments, while supporting the whole family.",
+    "ur": "رویّہ بھی بات چیت کی ایک شکل ہے۔ ہماری رویّہ جاتی تھراپیز بچوں کو مفید مہارتیں سیکھنے، اپنے احساسات سمجھنے اور مشکل لمحات سنبھالنے میں مدد دیتی ہیں، اور پورے خاندان کا ساتھ دیتی ہیں۔"
+   },
+   "offer": {
+    "en": [
+     "Applied Behaviour Analysis (ABA)",
+     "Positive behaviour support",
+     "Cognitive behavioural therapy (CBT)",
+     "Family therapy"
+    ],
+    "ur": [
+     "اپلائیڈ بیہیویئر اینالسس (ABA)",
+     "مثبت رویّے کی معاونت",
+     "کوگنیٹو بیہیویئرل تھراپی (CBT)",
+     "فیملی تھراپی"
+    ]
+   },
+   "who": {
+    "en": "Children with ASD, ADHD and behavioural difficulties",
+    "ur": "آٹزم، اے ڈی ایچ ڈی اور رویّے کی مشکلات والے بچے"
+   },
+   "session": {
+    "en": [
+     "Short, clear activities broken into small, achievable steps.",
+     "Lots of encouragement and rewards that matter to your child.",
+     "Progress is noted each session so we can see what is working.",
+     "Regular check-ins with you so strategies work at home too."
+    ],
+    "ur": [
+     "مختصر اور واضح سرگرمیاں، چھوٹے اور قابلِ حصول مراحل میں۔",
+     "بھرپور حوصلہ افزائی اور ایسے انعامات جو بچے کے لیے اہم ہوں۔",
+     "ہر سیشن میں پیش رفت نوٹ کی جاتی ہے تاکہ معلوم ہو کیا کارآمد ہے۔",
+     "آپ سے باقاعدہ رابطہ تاکہ یہ طریقے گھر پر بھی کام کریں۔"
+    ]
+   },
+   "team": [
+    "maria",
+    "aba"
+   ]
+  },
+  {
+   "slug": "counselling",
+   "icon": "💬",
+   "color": "coral",
+   "online": true,
+   "name": {
+    "en": "Counselling",
+    "ur": "کاؤنسلنگ"
+   },
+   "short": {
+    "en": "A safe, private space to talk things through.",
+    "ur": "بات کرنے کے لیے ایک محفوظ اور نجی جگہ۔"
+   },
+   "intro": {
+    "en": "Sometimes worries, big feelings or pressure at school get in the way of everyday life. Individual counselling offers a calm, confidential space to understand what is happening and find ways forward.",
+    "ur": "کبھی پریشانیاں، شدید جذبات یا اسکول کا دباؤ روزمرہ زندگی میں رکاوٹ بن جاتے ہیں۔ انفرادی کاؤنسلنگ ایک پُرسکون اور رازدارانہ ماحول فراہم کرتی ہے جہاں مسئلہ سمجھ کر آگے بڑھنے کے راستے تلاش کیے جاتے ہیں۔"
+   },
+   "offer": {
+    "en": [
+     "Individual counselling for emotional concerns",
+     "Support with behavioural concerns",
+     "Help with academic stress and concerns"
+    ],
+    "ur": [
+     "جذباتی مسائل کے لیے انفرادی کاؤنسلنگ",
+     "رویّے سے متعلق مسائل میں مدد",
+     "تعلیمی دباؤ اور مسائل میں رہنمائی"
+    ]
+   },
+   "who": {
+    "en": "Children, adolescents and adults",
+    "ur": "بچے، نوجوان اور بالغ افراد"
+   },
+   "session": {
+    "en": [
+     "A private conversation at a pace that feels comfortable.",
+     "Together we name what is hard and what helps.",
+     "Practical tools for managing feelings and situations.",
+     "A plan for what to try before the next session."
+    ],
+    "ur": [
+     "آرام دہ رفتار سے نجی گفتگو۔",
+     "مل کر سمجھتے ہیں کہ کیا مشکل ہے اور کیا مددگار ہے۔",
+     "جذبات اور حالات سنبھالنے کے عملی طریقے۔",
+     "اگلے سیشن سے پہلے آزمانے کے لیے لائحہ عمل۔"
+    ]
+   },
+   "team": [
+    "maria"
+   ]
+  },
+  {
+   "slug": "parent-caregiver-training",
+   "icon": "👪",
+   "color": "yellow",
+   "online": true,
+   "name": {
+    "en": "Parent and caregiver training",
+    "ur": "والدین اور نگہداشت کرنے والوں کی تربیت"
+   },
+   "short": {
+    "en": "You are your child’s first and best teacher. We help you feel confident.",
+    "ur": "آپ اپنے بچے کے پہلے اور بہترین استاد ہیں۔ ہم آپ کا اعتماد بڑھاتے ہیں۔"
+   },
+   "intro": {
+    "en": "Children learn most in the everyday moments they share with the people who love them. We show parents and caregivers simple, practical ways to support communication and development at home.",
+    "ur": "بچے سب سے زیادہ ان روزمرہ لمحوں میں سیکھتے ہیں جو وہ اپنے پیاروں کے ساتھ گزارتے ہیں۔ ہم والدین اور نگہداشت کرنے والوں کو گھر پر بات چیت اور نشوونما میں مدد کے آسان اور عملی طریقے سکھاتے ہیں۔"
+   },
+   "offer": {
+    "en": [
+     "Home-based activities",
+     "Parent counselling",
+     "Guidance on communication development"
+    ],
+    "ur": [
+     "گھر پر کی جانے والی سرگرمیاں",
+     "والدین کی کاؤنسلنگ",
+     "بات چیت کی نشوونما کے بارے میں رہنمائی"
+    ]
+   },
+   "who": {
+    "en": "Parents and caregivers",
+    "ur": "والدین اور نگہداشت کرنے والے"
+   },
+   "session": {
+    "en": [
+     "We talk about your family’s routines and what feels hardest.",
+     "We demonstrate strategies, then you try them with support.",
+     "You take home activities that fit into real life.",
+     "We follow up on how things went and adjust together."
+    ],
+    "ur": [
+     "ہم آپ کے گھر کے معمولات اور سب سے مشکل پہلوؤں پر بات کرتے ہیں۔",
+     "ہم طریقے کر کے دکھاتے ہیں، پھر آپ ہماری مدد سے آزماتے ہیں۔",
+     "آپ ایسی سرگرمیاں ساتھ لے جاتے ہیں جو حقیقی زندگی میں آسانی سے ہو سکیں۔",
+     "ہم پیش رفت دیکھ کر مل کر تبدیلیاں کرتے ہیں۔"
+    ]
+   },
+   "team": [
+    "maria",
+    "aba"
+   ]
+  },
+  {
+   "slug": "school-support",
+   "icon": "🏫",
+   "color": "sky",
+   "online": true,
+   "name": {
+    "en": "School support",
+    "ur": "اسکول سپورٹ"
+   },
+   "short": {
+    "en": "Workshops that help teachers support every learner.",
+    "ur": "ورکشاپس جو اساتذہ کو ہر طالب علم کی مدد کے قابل بناتی ہیں۔"
+   },
+   "intro": {
+    "en": "Teachers see children every day and can make a huge difference. We offer workshops and training for teachers and educators on recognising and supporting speech, language and learning difficulties in the classroom.",
+    "ur": "اساتذہ روزانہ بچوں کے ساتھ ہوتے ہیں اور بڑا فرق ڈال سکتے ہیں۔ ہم اساتذہ اور معلمین کے لیے ورکشاپس اور تربیت فراہم کرتے ہیں تاکہ وہ کلاس روم میں بول چال، زبان اور سیکھنے کی مشکلات پہچان کر ان میں مدد کر سکیں۔"
+   },
+   "offer": {
+    "en": [
+     "Workshops for teachers and educators",
+     "Training on speech and language difficulties",
+     "Training on learning difficulties"
+    ],
+    "ur": [
+     "اساتذہ اور معلمین کے لیے ورکشاپس",
+     "بول چال اور زبان کی مشکلات پر تربیت",
+     "سیکھنے کی مشکلات پر تربیت"
+    ]
+   },
+   "who": {
+    "en": "Schools",
+    "ur": "اسکول"
+   },
+   "session": {
+    "en": [
+     "We agree the topics that matter most to your school.",
+     "An interactive workshop with real classroom examples.",
+     "Practical strategies teachers can use the very next day.",
+     "Resources to keep and share with colleagues."
+    ],
+    "ur": [
+     "ہم آپ کے اسکول کے لیے اہم موضوعات طے کرتے ہیں۔",
+     "کلاس روم کی حقیقی مثالوں کے ساتھ ایک انٹرایکٹو ورکشاپ۔",
+     "عملی طریقے جو اساتذہ اگلے ہی دن استعمال کر سکیں۔",
+     "رکھنے اور ساتھیوں سے شیئر کرنے کے لیے مواد۔"
+    ]
+   },
+   "team": [
+    "maria"
+   ]
+  },
+  {
+   "slug": "online-video-consultation",
+   "icon": "💻",
+   "color": "teal",
+   "online": true,
+   "name": {
+    "en": "Online video consultation",
+    "ur": "آن لائن ویڈیو مشاورت"
+   },
+   "short": {
+    "en": "Expert care from home, wherever you are.",
+    "ur": "گھر بیٹھے ماہرانہ نگہداشت، آپ جہاں بھی ہوں۔"
+   },
+   "intro": {
+    "en": "Distance should not stand between your family and good care. We offer assessment, therapy and follow-up by video for families who cannot travel to the clinic.",
+    "ur": "فاصلہ آپ کے خاندان اور اچھی نگہداشت کے درمیان رکاوٹ نہیں بننا چاہیے۔ جو خاندان کلینک نہیں آ سکتے ان کے لیے ہم ویڈیو کے ذریعے جانچ، تھراپی اور فالو اپ فراہم کرتے ہیں۔"
+   },
+   "offer": {
+    "en": [
+     "Assessment by video",
+     "Therapy by video",
+     "Follow-up appointments by video"
+    ],
+    "ur": [
+     "ویڈیو کے ذریعے جانچ",
+     "ویڈیو کے ذریعے تھراپی",
+     "ویڈیو کے ذریعے فالو اپ"
+    ]
+   },
+   "who": {
+    "en": "Families who cannot travel",
+    "ur": "وہ خاندان جو سفر نہیں کر سکتے"
+   },
+   "session": {
+    "en": [
+     "You receive a video link before your appointment.",
+     "Find a quiet corner with good light and a few favourite toys.",
+     "The clinician guides you and your child through the session.",
+     "You get notes and next steps afterwards."
+    ],
+    "ur": [
+     "اپائنٹمنٹ سے پہلے آپ کو ویڈیو لنک بھیجا جاتا ہے۔",
+     "اچھی روشنی والا ایک پُرسکون کونا اور بچے کے چند پسندیدہ کھلونے رکھیں۔",
+     "ماہر سیشن کے دوران آپ اور بچے کی رہنمائی کرتا ہے۔",
+     "بعد میں آپ کو نوٹس اور اگلے اقدامات بتائے جاتے ہیں۔"
+    ]
+   },
+   "team": [
+    "maria",
+    "physician"
+   ]
+  },
+  {
+   "slug": "occupational-therapy",
+   "icon": "✋",
+   "color": "coral",
+   "online": false,
+   "name": {
+    "en": "Occupational therapy",
+    "ur": "آکیوپیشنل تھراپی"
+   },
+   "short": {
+    "en": "Growing the skills for play, learning and everyday independence.",
+    "ur": "کھیل، تعلیم اور روزمرہ خود مختاری کی مہارتوں کی نشوونما۔"
+   },
+   "intro": {
+    "en": "Occupational therapy helps children with the skills they need for daily life — from holding a pencil and getting dressed to coping with busy, noisy places. [Provided by our OT clinician — name to be added.]",
+    "ur": "آکیوپیشنل تھراپی بچوں کو روزمرہ زندگی کی مہارتیں سکھاتی ہے — پنسل پکڑنے اور کپڑے پہننے سے لے کر شور اور ہجوم والی جگہوں میں خود کو سنبھالنے تک۔ [ہمارے او ٹی ماہر کی جانب سے — نام شامل کیا جائے گا۔]"
+   },
+   "offer": {
+    "en": [
+     "Sensory skills",
+     "Fine and gross motor skills",
+     "Daily-living skills"
+    ],
+    "ur": [
+     "حسیاتی مہارتیں",
+     "باریک اور بڑی حرکی مہارتیں",
+     "روزمرہ زندگی کی مہارتیں"
+    ]
+   },
+   "who": {
+    "en": "Children",
+    "ur": "بچے"
+   },
+   "session": {
+    "en": [
+     "Movement and sensory play that feels like fun.",
+     "Hands-on practice of the skills your child is working on.",
+     "Ideas to make home routines easier.",
+     "Regular updates on progress."
+    ],
+    "ur": [
+     "حرکت اور حسیاتی کھیل جو بچے کو مزے دار لگے۔",
+     "بچے کی مطلوبہ مہارتوں کی عملی مشق۔",
+     "گھر کے معمولات آسان بنانے کے طریقے۔",
+     "پیش رفت کے بارے میں باقاعدہ آگاہی۔"
+    ]
+   },
+   "team": [
+    "ot"
+   ]
+  },
+  {
+   "slug": "day-care",
+   "icon": "🧸",
+   "color": "yellow",
+   "online": false,
+   "name": {
+    "en": "Day care for children",
+    "ur": "بچوں کے لیے ڈے کیئر"
+   },
+   "short": {
+    "en": "A calm, caring and structured day in a place that understands your child.",
+    "ur": "ایک پُرسکون، شفیق اور منظم دن — ایسی جگہ جو آپ کے بچے کو سمجھتی ہے۔"
+   },
+   "intro": {
+    "en": "Our day care gives children a safe, predictable routine with people who understand their needs, and gives parents peace of mind while they work or rest. [Hours, age range and details to be confirmed by Second Home.]",
+    "ur": "ہماری ڈے کیئر بچوں کو ایسے لوگوں کے ساتھ ایک محفوظ اور منظم معمول فراہم کرتی ہے جو ان کی ضروریات سمجھتے ہیں، اور والدین کو کام یا آرام کے دوران اطمینان دیتی ہے۔ [اوقات، عمر کی حد اور تفصیلات کی تصدیق سیکنڈ ہوم کرے گا۔]"
+   },
+   "offer": {
+    "en": [
+     "A predictable daily routine",
+     "Play, learning and social activities",
+     "Support with everyday self-care skills",
+     "Staff who understand autism and developmental needs"
+    ],
+    "ur": [
+     "روزانہ کا منظم معمول",
+     "کھیل، تعلیم اور سماجی سرگرمیاں",
+     "روزمرہ خود نگہداشت کی مہارتوں میں مدد",
+     "ایسا عملہ جو آٹزم اور نشوونما کی ضروریات سمجھتا ہے"
+    ]
+   },
+   "who": {
+    "en": "Children",
+    "ur": "بچے"
+   },
+   "session": {
+    "en": [
+     "A gentle welcome and a visual plan of the day.",
+     "Play, learning and group activities at a comfortable pace.",
+     "Snack, rest and quiet time built into the routine.",
+     "A short update for parents at pick-up."
+    ],
+    "ur": [
+     "نرمی سے استقبال اور دن کا تصویری پلان۔",
+     "آرام دہ رفتار سے کھیل، تعلیم اور گروپ سرگرمیاں۔",
+     "معمول میں اسنیک، آرام اور خاموش وقت شامل۔",
+     "واپسی پر والدین کو مختصر اپ ڈیٹ۔"
+    ]
+   },
+   "team": [
+    "aba",
+    "ot"
+   ]
+  },
+  {
+   "slug": "physician-consultation",
+   "icon": "🩺",
+   "color": "lavender",
+   "online": true,
+   "name": {
+    "en": "Physician consultation",
+    "ur": "ڈاکٹر سے مشاورت"
+   },
+   "short": {
+    "en": "Medical review as part of your child’s complete care.",
+    "ur": "بچے کی مکمل نگہداشت کے حصے کے طور پر طبی معائنہ۔"
+   },
+   "intro": {
+    "en": "Some developmental concerns have medical sides that deserve attention. Our physician offers a medical review so that your child’s care is joined up. [By Associate Professor — name and speciality to be added.]",
+    "ur": "نشوونما کے بعض مسائل کے طبی پہلو بھی ہوتے ہیں جن پر توجہ ضروری ہے۔ ہمارے ڈاکٹر طبی معائنہ کرتے ہیں تاکہ بچے کی نگہداشت ہر پہلو سے مربوط رہے۔ [ایسوسی ایٹ پروفیسر کی جانب سے — نام اور شعبہ شامل کیا جائے گا۔]"
+   },
+   "offer": {
+    "en": [
+     "Medical review",
+     "Guidance alongside therapy",
+     "Referral advice where needed"
+    ],
+    "ur": [
+     "طبی معائنہ",
+     "تھراپی کے ساتھ طبی رہنمائی",
+     "ضرورت پڑنے پر ریفرل کے بارے میں مشورہ"
+    ]
+   },
+   "who": {
+    "en": "Children and families",
+    "ur": "بچے اور خاندان"
+   },
+   "session": {
+    "en": [
+     "Bring any previous reports, prescriptions or test results.",
+     "The physician reviews your child’s health and history with you.",
+     "Any medical questions are answered clearly.",
+     "Advice is shared with the therapy team, with your consent."
+    ],
+    "ur": [
+     "پچھلی رپورٹس، نسخے یا ٹیسٹ کے نتائج ساتھ لائیں۔",
+     "ڈاکٹر آپ کے ساتھ بچے کی صحت اور ہسٹری کا جائزہ لیتے ہیں۔",
+     "طبی سوالات کے واضح جوابات دیے جاتے ہیں۔",
+     "آپ کی اجازت سے مشورہ تھراپی ٹیم کے ساتھ شیئر کیا جاتا ہے۔"
+    ]
+   },
+   "team": [
+    "physician"
+   ]
+  }
+ ],
+ "sessionFees": [
+  {
+   "slug": "speech-language-therapy",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per session",
+    "ur": "فی سیشن"
+   }
+  },
+  {
+   "slug": "developmental-psychological-assessment",
+   "fee": "[fee]",
+   "unit": {
+    "en": "incl. written report",
+    "ur": "تحریری رپورٹ سمیت"
+   }
+  },
+  {
+   "slug": "aba-behaviour-therapy",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per session",
+    "ur": "فی سیشن"
+   }
+  },
+  {
+   "slug": "counselling",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per session",
+    "ur": "فی سیشن"
+   }
+  },
+  {
+   "slug": "parent-caregiver-training",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per session",
+    "ur": "فی سیشن"
+   }
+  },
+  {
+   "slug": "school-support",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per workshop",
+    "ur": "فی ورکشاپ"
+   }
+  },
+  {
+   "slug": "online-video-consultation",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per session",
+    "ur": "فی سیشن"
+   }
+  },
+  {
+   "slug": "occupational-therapy",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per session",
+    "ur": "فی سیشن"
+   }
+  },
+  {
+   "slug": "day-care",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per day / month",
+    "ur": "یومیہ / ماہانہ"
+   }
+  },
+  {
+   "slug": "physician-consultation",
+   "fee": "[fee]",
+   "unit": {
+    "en": "per consultation",
+    "ur": "فی مشاورت"
+   }
+  }
+ ],
+ "packages": [
+  {
+   "id": "monthly",
+   "icon": "🗓️",
+   "name": {
+    "en": "Monthly therapy package",
+    "ur": "ماہانہ تھراپی پیکج"
+   },
+   "price": "[price]",
+   "features": {
+    "en": [
+     "[Number] sessions per month",
+     "Progress review with parents",
+     "Home activity plan"
+    ],
+    "ur": [
+     "ماہانہ [تعداد] سیشن",
+     "والدین کے ساتھ پیش رفت کا جائزہ",
+     "گھر کے لیے سرگرمیوں کا پلان"
+    ]
+   }
+  },
+  {
+   "id": "assessment",
+   "icon": "🧩",
+   "featured": true,
+   "name": {
+    "en": "Assessment + plan package",
+    "ur": "جانچ + پلان پیکج"
+   },
+   "price": "[price]",
+   "features": {
+    "en": [
+     "Full developmental assessment",
+     "Written report",
+     "Feedback meeting and therapy plan"
+    ],
+    "ur": [
+     "نشوونما کی مکمل جانچ",
+     "تحریری رپورٹ",
+     "فیڈ بیک ملاقات اور تھراپی پلان"
+    ]
+   }
+  },
+  {
+   "id": "intensive",
+   "icon": "🌱",
+   "name": {
+    "en": "Intensive ABA package",
+    "ur": "انٹینسیو اے بی اے پیکج"
+   },
+   "price": "[price]",
+   "features": {
+    "en": [
+     "[Number] sessions per week",
+     "Parent training included",
+     "Monthly progress report"
+    ],
+    "ur": [
+     "ہفتہ وار [تعداد] سیشن",
+     "والدین کی تربیت شامل",
+     "ماہانہ پیش رفت رپورٹ"
+    ]
+   }
+  }
+ ],
+ "team": [
+  {
+   "id": "maria",
+   "name": {
+    "en": "Maria Ishtiaq",
+    "ur": "ماریہ اشتیاق"
+   },
+   "initials": "MI",
+   "color": "teal",
+   "photo": null,
+   "role": {
+    "en": "Speech-Language Pathologist and Senior Clinical Psychologist",
+    "ur": "اسپیچ لینگویج پیتھالوجسٹ اور سینئر کلینیکل سائیکالوجسٹ"
+   },
+   "qualifications": {
+    "en": [
+     "MS Speech and Language Pathology",
+     "MS Clinical Psychology",
+     "PACP Licence No. 197"
+    ],
+    "ur": [
+     "ایم ایس اسپیچ اینڈ لینگویج پیتھالوجی",
+     "ایم ایس کلینیکل سائیکالوجی",
+     "پی اے سی پی لائسنس نمبر 197"
+    ]
+   },
+   "experience": {
+    "en": "[Experience to be added]",
+    "ur": "[تجربے کی تفصیل شامل کی جائے گی]"
+   },
+   "services": [
+    "speech-language-therapy",
+    "developmental-psychological-assessment",
+    "aba-behaviour-therapy",
+    "counselling",
+    "parent-caregiver-training",
+    "school-support",
+    "online-video-consultation"
+   ]
+  },
+  {
+   "id": "physician",
+   "name": {
+    "en": "[Name]",
+    "ur": "[نام]"
+   },
+   "initials": "Dr",
+   "color": "lavender",
+   "photo": null,
+   "role": {
+    "en": "Associate Professor and Physician",
+    "ur": "ایسوسی ایٹ پروفیسر اور فزیشن"
+   },
+   "qualifications": {
+    "en": [
+     "[Qualifications to be added]"
+    ],
+    "ur": [
+     "[اہلیت شامل کی جائے گی]"
+    ]
+   },
+   "experience": {
+    "en": "[Speciality and experience to be added]",
+    "ur": "[شعبہ اور تجربہ شامل کیا جائے گا]"
+   },
+   "services": [
+    "physician-consultation",
+    "online-video-consultation"
+   ]
+  },
+  {
+   "id": "aba",
+   "name": {
+    "en": "[Name]",
+    "ur": "[نام]"
+   },
+   "initials": "ABA",
+   "color": "green",
+   "photo": null,
+   "role": {
+    "en": "ABA Therapist",
+    "ur": "اے بی اے تھراپسٹ"
+   },
+   "qualifications": {
+    "en": [
+     "[Qualifications to be added]"
+    ],
+    "ur": [
+     "[اہلیت شامل کی جائے گی]"
+    ]
+   },
+   "experience": {
+    "en": "[Experience to be added]",
+    "ur": "[تجربہ شامل کیا جائے گا]"
+   },
+   "services": [
+    "aba-behaviour-therapy",
+    "parent-caregiver-training",
+    "day-care"
+   ]
+  },
+  {
+   "id": "ot",
+   "name": {
+    "en": "[Name]",
+    "ur": "[نام]"
+   },
+   "initials": "OT",
+   "color": "coral",
+   "photo": null,
+   "role": {
+    "en": "Occupational Therapist",
+    "ur": "آکیوپیشنل تھراپسٹ"
+   },
+   "qualifications": {
+    "en": [
+     "[Qualifications to be added]"
+    ],
+    "ur": [
+     "[اہلیت شامل کی جائے گی]"
+    ]
+   },
+   "experience": {
+    "en": "[Experience to be added]",
+    "ur": "[تجربہ شامل کیا جائے گا]"
+   },
+   "services": [
+    "occupational-therapy",
+    "day-care"
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "slug": "early-signs-of-speech-delay",
+   "icon": "🗣️",
+   "color": "teal",
+   "readTime": 4,
+   "title": {
+    "en": "Early signs of speech delay",
+    "ur": "بول چال میں تاخیر کی ابتدائی علامات"
+   },
+   "excerpt": {
+    "en": "Every child grows at their own pace, but some signs are worth a closer look. Here is what to watch for.",
+    "ur": "ہر بچہ اپنی رفتار سے بڑھتا ہے، لیکن کچھ علامات پر توجہ دینا ضروری ہے۔ جانیے کن باتوں کا خیال رکھیں۔"
+   },
+   "sections": [
+    {
+     "p": {
+      "en": "Children learn to talk at different speeds, and many “late talkers” catch up on their own. Still, getting advice early is never a waste — if there is a difficulty, early support makes a real difference, and if there is not, you gain peace of mind.",
+      "ur": "بچے مختلف رفتار سے بولنا سیکھتے ہیں اور بہت سے دیر سے بولنے والے بچے خود ہی آگے نکل آتے ہیں۔ پھر بھی جلد مشورہ لینا کبھی بیکار نہیں — اگر کوئی مشکل ہو تو ابتدائی مدد بڑا فرق ڈالتی ہے، اور اگر نہ ہو تو آپ کو اطمینان مل جاتا ہے۔"
+     }
+    },
+    {
+     "h": {
+      "en": "Signs worth talking to a professional about",
+      "ur": "وہ علامات جن پر ماہر سے بات کرنی چاہیے"
+     },
+     "list": {
+      "en": [
+       "Little or no babbling by around 12 months",
+       "Not responding to their name or not pointing by around 12 months",
+       "No single words by around 16 months",
+       "Not joining two words together (“more milk”) by around 2 years",
+       "Most of their speech is hard for family to understand by around 3 years",
+       "Losing words or skills they used to have — at any age"
+      ],
+      "ur": [
+       "تقریباً 12 ماہ کی عمر تک بہت کم یا بالکل غوں غاں نہ کرنا",
+       "تقریباً 12 ماہ تک اپنا نام سن کر ردِعمل نہ دینا یا انگلی سے اشارہ نہ کرنا",
+       "تقریباً 16 ماہ تک ایک بھی لفظ نہ بولنا",
+       "تقریباً 2 سال تک دو لفظ جوڑ کر نہ بولنا (جیسے \"اور دودھ\")",
+       "تقریباً 3 سال تک بچے کی زیادہ تر بات گھر والوں کی سمجھ میں نہ آنا",
+       "کسی بھی عمر میں پہلے سے سیکھے ہوئے الفاظ یا مہارتیں بھول جانا"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "What you can do today",
+      "ur": "آپ آج کیا کر سکتے ہیں"
+     },
+     "list": {
+      "en": [
+       "Talk about what you are doing during meals, bath time and walks.",
+       "Get down to your child’s eye level and follow their interests.",
+       "Wait a little longer after you speak — give them a chance to reply.",
+       "Read picture books together and name what you see.",
+       "Keep screen time short and talk together instead."
+      ],
+      "ur": [
+       "کھانے، نہانے اور چہل قدمی کے دوران جو کر رہے ہیں اس کے بارے میں باتیں کریں۔",
+       "بچے کی آنکھوں کی سطح پر آ کر اس کی دلچسپی کی چیزوں پر توجہ دیں۔",
+       "بات کرنے کے بعد تھوڑا انتظار کریں تاکہ بچے کو جواب دینے کا موقع ملے۔",
+       "تصویری کتابیں ساتھ پڑھیں اور نظر آنے والی چیزوں کے نام لیں۔",
+       "اسکرین کا وقت کم رکھیں اور اس کی بجائے آپس میں باتیں کریں۔"
+      ]
+     }
+    },
+    {
+     "p": {
+      "en": "If any of these signs sound familiar, you are welcome to book a speech and language assessment. Trust your instincts — you know your child best.",
+      "ur": "اگر ان میں سے کوئی علامت جانی پہچانی لگے تو آپ اسپیچ اور لینگویج کی جانچ کے لیے اپائنٹمنٹ بک کر سکتے ہیں۔ اپنے احساس پر بھروسہ کریں — آپ اپنے بچے کو سب سے بہتر جانتے ہیں۔"
+     }
+    }
+   ],
+   "service": "speech-language-therapy"
+  },
+  {
+   "slug": "what-is-aba",
+   "icon": "🌱",
+   "color": "green",
+   "readTime": 4,
+   "title": {
+    "en": "What is ABA therapy?",
+    "ur": "اے بی اے تھراپی کیا ہے؟"
+   },
+   "excerpt": {
+    "en": "A plain-language guide to Applied Behaviour Analysis — what it is, who it helps and what to expect.",
+    "ur": "اپلائیڈ بیہیویئر اینالسس کی آسان وضاحت — یہ کیا ہے، کس کی مدد کرتی ہے اور کیا توقع رکھیں۔"
+   },
+   "sections": [
+    {
+     "p": {
+      "en": "ABA stands for Applied Behaviour Analysis. It is a structured way of understanding why behaviours happen and of teaching helpful new skills — like communicating needs, playing with others, or following daily routines.",
+      "ur": "ABA کا مطلب ہے اپلائیڈ بیہیویئر اینالسس۔ یہ سمجھنے کا ایک منظم طریقہ ہے کہ کوئی رویّہ کیوں ہوتا ہے، اور اس کے ذریعے نئی مفید مہارتیں سکھائی جاتی ہیں — جیسے اپنی ضرورت بتانا، دوسروں کے ساتھ کھیلنا یا روزمرہ معمولات پر عمل کرنا۔"
+     }
+    },
+    {
+     "h": {
+      "en": "How it works",
+      "ur": "یہ کیسے کام کرتی ہے"
+     },
+     "list": {
+      "en": [
+       "Big goals are broken into small, achievable steps.",
+       "Children are encouraged and rewarded for each step forward.",
+       "Progress is measured, so the plan can change when needed.",
+       "Parents learn the same strategies so skills carry over to home."
+      ],
+      "ur": [
+       "بڑے اہداف کو چھوٹے، قابلِ حصول مراحل میں تقسیم کیا جاتا ہے۔",
+       "ہر قدم آگے بڑھنے پر بچے کی حوصلہ افزائی کی جاتی ہے اور انعام دیا جاتا ہے۔",
+       "پیش رفت کی پیمائش کی جاتی ہے تاکہ ضرورت پڑنے پر پلان بدلا جا سکے۔",
+       "والدین بھی یہی طریقے سیکھتے ہیں تاکہ مہارتیں گھر پر بھی برقرار رہیں۔"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "Who can it help?",
+      "ur": "یہ کن کی مدد کر سکتی ہے؟"
+     },
+     "p": {
+      "en": "ABA is most often used with children with autism (ASD), and can also support children with ADHD and other behavioural difficulties. Good ABA is kind, play-based and centred on your child’s wellbeing and interests.",
+      "ur": "ABA زیادہ تر آٹزم (ASD) والے بچوں کے لیے استعمال ہوتی ہے، اور یہ اے ڈی ایچ ڈی اور رویّے کی دیگر مشکلات والے بچوں کی بھی مدد کر سکتی ہے۔ اچھی ABA مہربان، کھیل پر مبنی اور بچے کی بہتری اور دلچسپیوں پر مرکوز ہوتی ہے۔"
+     }
+    },
+    {
+     "p": {
+      "en": "At Second Home, ABA sits alongside positive behaviour support, CBT and family therapy, so we can choose the approach that suits your child and family.",
+      "ur": "سیکنڈ ہوم میں ABA کے ساتھ مثبت رویّے کی معاونت، CBT اور فیملی تھراپی بھی دستیاب ہیں، تاکہ ہم آپ کے بچے اور خاندان کے لیے موزوں ترین طریقہ چن سکیں۔"
+     }
+    }
+   ],
+   "service": "aba-behaviour-therapy"
+  },
+  {
+   "slug": "preparing-for-your-first-visit",
+   "icon": "🎒",
+   "color": "yellow",
+   "readTime": 3,
+   "title": {
+    "en": "How to prepare for your first visit",
+    "ur": "پہلی ملاقات کی تیاری کیسے کریں"
+   },
+   "excerpt": {
+    "en": "A few small things that help your child — and you — feel at ease on the first day.",
+    "ur": "چند چھوٹی باتیں جو پہلے دن آپ کے بچے اور آپ کو پُرسکون رکھنے میں مدد دیتی ہیں۔"
+   },
+   "sections": [
+    {
+     "p": {
+      "en": "A first appointment is mostly about getting to know each other. There is no test to pass and nothing your child needs to “get right”.",
+      "ur": "پہلی ملاقات زیادہ تر ایک دوسرے کو جاننے کے لیے ہوتی ہے۔ نہ کوئی امتحان پاس کرنا ہے اور نہ ہی بچے کو کچھ \"درست\" کر کے دکھانا ہے۔"
+     }
+    },
+    {
+     "h": {
+      "en": "What to bring",
+      "ur": "کیا ساتھ لائیں"
+     },
+     "list": {
+      "en": [
+       "Any previous reports, school notes or test results",
+       "A short list of your main concerns and questions",
+       "A favourite toy, snack and drink for your child",
+       "Glasses or hearing aids, if your child uses them"
+      ],
+      "ur": [
+       "پچھلی رپورٹس، اسکول کے نوٹس یا ٹیسٹ کے نتائج",
+       "اپنی اہم فکروں اور سوالات کی مختصر فہرست",
+       "بچے کا پسندیدہ کھلونا، اسنیک اور مشروب",
+       "اگر بچہ عینک یا سماعت کا آلہ استعمال کرتا ہو تو وہ بھی"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "Talking to your child about it",
+      "ur": "بچے سے اس بارے میں بات کرنا"
+     },
+     "p": {
+      "en": "Keep it simple and positive: “We are going to meet someone who plays games and helps children talk and learn.” Avoid words like “doctor” or “test” if your child finds those worrying.",
+      "ur": "بات آسان اور مثبت رکھیں: \"ہم کسی ایسے سے ملنے جا رہے ہیں جو کھیل کھیلتے ہیں اور بچوں کو بولنے اور سیکھنے میں مدد دیتے ہیں۔\" اگر بچہ \"ڈاکٹر\" یا \"ٹیسٹ\" جیسے الفاظ سے گھبراتا ہو تو ان سے پرہیز کریں۔"
+     }
+    },
+    {
+     "h": {
+      "en": "On the day",
+      "ur": "ملاقات کے دن"
+     },
+     "list": {
+      "en": [
+       "Arrive a few minutes early so nobody feels rushed.",
+       "Choose a time when your child is usually rested and fed.",
+       "It is completely fine if your child is shy, upset or very active — we have seen it all!"
+      ],
+      "ur": [
+       "چند منٹ پہلے پہنچیں تاکہ کسی کو جلدی نہ ہو۔",
+       "ایسا وقت چنیں جب بچہ عموماً آرام کر چکا ہو اور کھانا کھا چکا ہو۔",
+       "اگر بچہ شرمیلا، پریشان یا بہت زیادہ متحرک ہو تو یہ بالکل ٹھیک ہے — ہم ان سب کے عادی ہیں!"
+      ]
+     }
+    }
+   ],
+   "service": "developmental-psychological-assessment"
+  }
+ ],
+ "faqs": [
+  {
+   "q": {
+    "en": "Do I need a referral to book?",
+    "ur": "کیا بکنگ کے لیے ریفرل ضروری ہے؟"
+   },
+   "a": {
+    "en": "No. You can book directly online, by phone or on WhatsApp. If you already have reports from a doctor or school, please bring them along.",
+    "ur": "نہیں۔ آپ براہِ راست آن لائن، فون یا واٹس ایپ کے ذریعے بک کر سکتے ہیں۔ اگر آپ کے پاس ڈاکٹر یا اسکول کی رپورٹس ہوں تو ساتھ لائیں۔"
+   }
+  },
+  {
+   "q": {
+    "en": "How will I know my appointment is confirmed?",
+    "ur": "مجھے کیسے پتا چلے گا کہ اپائنٹمنٹ کنفرم ہو گئی ہے؟"
+   },
+   "a": {
+    "en": "After you book, we send a confirmation on WhatsApp or SMS — whichever you choose on the booking form.",
+    "ur": "بکنگ کے بعد ہم واٹس ایپ یا ایس ایم ایس پر تصدیق بھیجتے ہیں — جو آپ بکنگ فارم میں منتخب کریں۔"
+   }
+  },
+  {
+   "q": {
+    "en": "Do online sessions really work for young children?",
+    "ur": "کیا آن لائن سیشن چھوٹے بچوں کے لیے واقعی مؤثر ہیں؟"
+   },
+   "a": {
+    "en": "For many families, yes. Online sessions often involve parents more closely, which helps skills carry over into daily life. We will tell you honestly if we think an in-clinic visit would suit your child better.",
+    "ur": "بہت سے خاندانوں کے لیے ہاں۔ آن لائن سیشنز میں والدین زیادہ شامل ہوتے ہیں جس سے مہارتیں روزمرہ زندگی میں منتقل ہوتی ہیں۔ اگر ہمیں لگے کہ کلینک آنا آپ کے بچے کے لیے بہتر ہے تو ہم ایمانداری سے بتائیں گے۔"
+   }
+  },
+  {
+   "q": {
+    "en": "What if we cannot afford the fees?",
+    "ur": "اگر ہم فیس ادا نہ کر سکیں تو؟"
+   },
+   "a": {
+    "en": "Please do not let fees stop you from asking for help. You can fill in our confidential concession request form and we will let you know the decision by phone or WhatsApp.",
+    "ur": "براہِ کرم فیس کی وجہ سے مدد لینے سے نہ رکیں۔ آپ ہمارا رازدارانہ رعایتی درخواست فارم پُر کر سکتے ہیں اور ہم فیصلہ فون یا واٹس ایپ پر بتا دیں گے۔"
+   }
+  },
+  {
+   "q": {
+    "en": "Is my family’s information kept private?",
+    "ur": "کیا ہمارے خاندان کی معلومات راز میں رکھی جاتی ہیں؟"
+   },
+   "a": {
+    "en": "Yes. Everything you share is kept confidential and is only seen by the people directly involved in your child’s care or your request.",
+    "ur": "جی ہاں۔ آپ کی فراہم کردہ تمام معلومات رازدارانہ رکھی جاتی ہیں اور صرف وہی افراد دیکھتے ہیں جو براہِ راست آپ کے بچے کی نگہداشت یا آپ کی درخواست سے متعلق ہوں۔"
+   }
+  },
+  {
+   "q": {
+    "en": "Which languages do you work in?",
+    "ur": "آپ کن زبانوں میں کام کرتے ہیں؟"
+   },
+   "a": {
+    "en": "We work in English and Urdu, and can support bilingual children and families.",
+    "ur": "ہم انگریزی اور اردو میں کام کرتے ہیں اور دو زبانیں بولنے والے بچوں اور خاندانوں کی مدد کر سکتے ہیں۔"
+   }
+  }
+ ],
+ "strings": {
+  "brand": {
+   "tag": {
+    "en": "Autism Center · Lahore",
+    "ur": "آٹزم سینٹر · لاہور"
+   }
+  },
+  "nav": {
+   "home": {
+    "en": "Home",
+    "ur": "ہوم"
+   },
+   "services": {
+    "en": "Services",
+    "ur": "خدمات"
+   },
+   "team": {
+    "en": "Our Team",
+    "ur": "ہماری ٹیم"
+   },
+   "fees": {
+    "en": "Fees",
+    "ur": "فیس"
+   },
+   "online": {
+    "en": "Online Sessions",
+    "ur": "آن لائن سیشن"
+   },
+   "resources": {
+    "en": "For Parents",
+    "ur": "والدین کے لیے"
+   },
+   "contact": {
+    "en": "Contact",
+    "ur": "رابطہ"
+   },
+   "book": {
+    "en": "Book now",
+    "ur": "اپائنٹمنٹ بک کریں"
+   },
+   "concession": {
+    "en": "Fee concession",
+    "ur": "فیس میں رعایت"
+   },
+   "menu": {
+    "en": "Menu",
+    "ur": "مینو"
+   },
+   "langSwitch": {
+    "en": "اردو",
+    "ur": "English"
+   }
+  },
+  "common": {
+   "learnMore": {
+    "en": "Learn more",
+    "ur": "مزید جانیں"
+   },
+   "bookNow": {
+    "en": "Book now",
+    "ur": "ابھی بک کریں"
+   },
+   "whoFor": {
+    "en": "Who it helps",
+    "ur": "کن کے لیے"
+   },
+   "whatWeOffer": {
+    "en": "What we offer",
+    "ur": "ہم کیا پیش کرتے ہیں"
+   },
+   "session": {
+    "en": "What a session looks like",
+    "ur": "سیشن کیسا ہوتا ہے"
+   },
+   "availableOnline": {
+    "en": "Also available online",
+    "ur": "آن لائن بھی دستیاب"
+   },
+   "providedBy": {
+    "en": "Provided by",
+    "ur": "فراہم کنندہ"
+   },
+   "readArticle": {
+    "en": "Read article",
+    "ur": "مضمون پڑھیں"
+   },
+   "minRead": {
+    "en": "min read",
+    "ur": "منٹ کا مطالعہ"
+   },
+   "whatsapp": {
+    "en": "Chat on WhatsApp",
+    "ur": "واٹس ایپ پر بات کریں"
+   },
+   "call": {
+    "en": "Call us",
+    "ur": "کال کریں"
+   },
+   "allServices": {
+    "en": "All services",
+    "ur": "تمام خدمات"
+   },
+   "notSure": {
+    "en": "Not sure which service is right?",
+    "ur": "یقین نہیں کہ کون سی خدمت موزوں ہے؟"
+   },
+   "notSureText": {
+    "en": "Send us a message and we’ll gently guide you to the right first step.",
+    "ur": "ہمیں پیغام بھیجیں، ہم آپ کو درست پہلے قدم کی طرف رہنمائی کریں گے۔"
+   },
+   "required": {
+    "en": "Please fill this in",
+    "ur": "براہِ کرم یہ خانہ پُر کریں"
+   },
+   "choose": {
+    "en": "Please choose one",
+    "ur": "براہِ کرم ایک منتخب کریں"
+   },
+   "select": {
+    "en": "Select…",
+    "ur": "منتخب کریں…"
+   },
+   "phoneInvalid": {
+    "en": "Please enter a valid Pakistani mobile number",
+    "ur": "براہِ کرم درست پاکستانی موبائل نمبر درج کریں"
+   },
+   "sending": {
+    "en": "Sending…",
+    "ur": "بھیجا جا رہا ہے…"
+   },
+   "optional": {
+    "en": "optional",
+    "ur": "اختیاری"
+   }
+  },
+  "home": {
+   "eyebrow": {
+    "en": "Speech · Psychology · ABA · Occupational therapy",
+    "ur": "اسپیچ · سائیکالوجی · اے بی اے · آکیوپیشنل تھراپی"
+   },
+   "title1": {
+    "en": "A warm, safe place",
+    "ur": "ہر بچے کے بڑھنے کے لیے"
+   },
+   "title2": {
+    "en": "for every child to grow",
+    "ur": "ایک محفوظ اور پیار بھرا گھر"
+   },
+   "lead": {
+    "en": "Second Home supports children and families in Lahore with speech, learning, behaviour and development — at our clinic or online, in English and Urdu.",
+    "ur": "سیکنڈ ہوم لاہور میں بچوں اور خاندانوں کو بول چال، سیکھنے، رویّے اور نشوونما میں مدد فراہم کرتا ہے — کلینک میں یا آن لائن، انگریزی اور اردو دونوں میں۔"
+   },
+   "ctaServices": {
+    "en": "Explore our services",
+    "ur": "ہماری خدمات دیکھیں"
+   },
+   "learn": {
+    "en": "Learn",
+    "ur": "سیکھیں"
+   },
+   "play": {
+    "en": "Play",
+    "ur": "کھیلیں"
+   },
+   "grow": {
+    "en": "Grow",
+    "ur": "بڑھیں"
+   },
+   "belong": {
+    "en": "Belong",
+    "ur": "اپنائیت"
+   },
+   "trust1": {
+    "en": "PACP licensed clinical psychologist",
+    "ur": "PACP لائسنس یافتہ کلینیکل سائیکالوجسٹ"
+   },
+   "trust2": {
+    "en": "DSM-5 based assessments",
+    "ur": "DSM-5 کے مطابق جانچ"
+   },
+   "trust3": {
+    "en": "In clinic & online",
+    "ur": "کلینک میں اور آن لائن"
+   },
+   "trust4": {
+    "en": "English & اردو",
+    "ur": "اردو اور English"
+   },
+   "bubble": {
+    "en": "Every small word is a big step",
+    "ur": "ہر چھوٹا لفظ ایک بڑا قدم ہے"
+   },
+   "servicesKicker": {
+    "en": "What we do",
+    "ur": "ہم کیا کرتے ہیں"
+   },
+   "servicesTitle": {
+    "en": "Care that meets your child where they are",
+    "ur": "آپ کے بچے کی ضرورت کے مطابق نگہداشت"
+   },
+   "servicesLead": {
+    "en": "From first words to school readiness, our team works alongside your family at every step.",
+    "ur": "پہلے الفاظ سے لے کر اسکول کی تیاری تک، ہماری ٹیم ہر قدم پر آپ کے خاندان کے ساتھ ہے۔"
+   },
+   "stepsKicker": {
+    "en": "How it works",
+    "ur": "طریقہ کار"
+   },
+   "stepsTitle": {
+    "en": "Getting started is simple",
+    "ur": "آغاز کرنا آسان ہے"
+   },
+   "step1t": {
+    "en": "Book a visit",
+    "ur": "اپائنٹمنٹ بک کریں"
+   },
+   "step1d": {
+    "en": "Choose a service, clinician and time that suits your family — online in two minutes.",
+    "ur": "اپنی سہولت کے مطابق خدمت، ماہر اور وقت چنیں — صرف دو منٹ میں آن لائن۔"
+   },
+   "step2t": {
+    "en": "Meet & understand",
+    "ur": "ملاقات اور سمجھ"
+   },
+   "step2d": {
+    "en": "We get to know your child through play, observation and a conversation with you.",
+    "ur": "ہم کھیل، مشاہدے اور آپ سے گفتگو کے ذریعے آپ کے بچے کو جانتے ہیں۔"
+   },
+   "step3t": {
+    "en": "Grow together",
+    "ur": "مل کر آگے بڑھیں"
+   },
+   "step3d": {
+    "en": "You receive a clear plan, regular sessions and simple ideas to try at home.",
+    "ur": "آپ کو واضح پلان، باقاعدہ سیشن اور گھر پر آزمانے کے آسان طریقے ملتے ہیں۔"
+   },
+   "teamKicker": {
+    "en": "Meet our lead clinician",
+    "ur": "ہماری سربراہ ماہر سے ملیں"
+   },
+   "teamQuote": {
+    "en": "We named it Second Home because every child deserves a place where they feel safe, understood and celebrated.",
+    "ur": "ہم نے اس کا نام سیکنڈ ہوم اس لیے رکھا کیونکہ ہر بچہ ایسی جگہ کا حق دار ہے جہاں وہ خود کو محفوظ، سمجھا ہوا اور قابلِ قدر محسوس کرے۔"
+   },
+   "teamCta": {
+    "en": "Meet the whole team",
+    "ur": "پوری ٹیم سے ملیں"
+   },
+   "concessionTitle": {
+    "en": "Care should never depend on income",
+    "ur": "علاج آمدنی کا محتاج نہیں ہونا چاہیے"
+   },
+   "concessionText": {
+    "en": "If fees are difficult for your family, you can request a confidential fee concession. Your information stays private.",
+    "ur": "اگر فیس آپ کے خاندان کے لیے مشکل ہو تو آپ رازدارانہ طور پر فیس میں رعایت کی درخواست دے سکتے ہیں۔ آپ کی معلومات محفوظ رہیں گی۔"
+   },
+   "concessionCta": {
+    "en": "Request a concession",
+    "ur": "رعایت کی درخواست دیں"
+   },
+   "onlineTitle": {
+    "en": "Can’t travel? We’ll come to you.",
+    "ur": "سفر ممکن نہیں؟ ہم آپ کے پاس آئیں گے۔"
+   },
+   "onlineText": {
+    "en": "Assessment, therapy and follow-up by video — for families anywhere in Pakistan and abroad.",
+    "ur": "ویڈیو کے ذریعے جانچ، تھراپی اور فالو اپ — پاکستان بھر اور بیرونِ ملک خاندانوں کے لیے۔"
+   },
+   "onlineCta": {
+    "en": "How online sessions work",
+    "ur": "آن لائن سیشن کیسے ہوتے ہیں"
+   },
+   "resourcesKicker": {
+    "en": "Parent resources",
+    "ur": "والدین کے لیے رہنمائی"
+   },
+   "resourcesTitle": {
+    "en": "Little guides for big questions",
+    "ur": "بڑے سوالوں کے لیے چھوٹے رہنما"
+   },
+   "resourcesCta": {
+    "en": "All articles & FAQs",
+    "ur": "تمام مضامین اور سوالات"
+   },
+   "contactTitle": {
+    "en": "Have a question? We’d love to hear from you.",
+    "ur": "کوئی سوال ہے؟ ہمیں آپ سے بات کر کے خوشی ہوگی۔"
+   },
+   "contactText": {
+    "en": "Message us on WhatsApp or give us a call — we’ll help you find the right next step.",
+    "ur": "واٹس ایپ پر پیغام بھیجیں یا کال کریں — ہم درست اگلا قدم تلاش کرنے میں آپ کی مدد کریں گے۔"
+   }
+  },
+  "services": {
+   "title": {
+    "en": "Our services",
+    "ur": "ہماری خدمات"
+   },
+   "lead": {
+    "en": "Ten ways we support children, adults, families and schools. Every service begins with listening.",
+    "ur": "دس طریقے جن سے ہم بچوں، بڑوں، خاندانوں اور اسکولوں کی مدد کرتے ہیں۔ ہر خدمت کا آغاز سننے سے ہوتا ہے۔"
+   },
+   "readyTitle": {
+    "en": "Ready when you are",
+    "ur": "جب آپ تیار ہوں"
+   },
+   "readyText": {
+    "en": "Book a first appointment in a couple of minutes.",
+    "ur": "چند منٹ میں پہلی اپائنٹمنٹ بک کریں۔"
+   },
+   "other": {
+    "en": "Other services",
+    "ur": "دیگر خدمات"
+   }
+  },
+  "team": {
+   "title": {
+    "en": "The people who will care for your child",
+    "ur": "وہ لوگ جو آپ کے بچے کی دیکھ بھال کریں گے"
+   },
+   "lead": {
+    "en": "A small, caring team of qualified clinicians who work together around each child.",
+    "ur": "اہل ماہرین کی ایک چھوٹی اور مخلص ٹیم جو ہر بچے کے لیے مل کر کام کرتی ہے۔"
+   },
+   "qualifications": {
+    "en": "Qualifications",
+    "ur": "اہلیت"
+   },
+   "experience": {
+    "en": "Experience",
+    "ur": "تجربہ"
+   },
+   "services": {
+    "en": "Services",
+    "ur": "خدمات"
+   },
+   "bookWith": {
+    "en": "Book with",
+    "ur": "اپائنٹمنٹ بک کریں:"
+   }
+  },
+  "book": {
+   "title": {
+    "en": "Book an appointment",
+    "ur": "اپائنٹمنٹ بک کریں"
+   },
+   "lead": {
+    "en": "Choose a service, clinician, date and time. We’ll confirm on WhatsApp or SMS.",
+    "ur": "خدمت، ماہر، تاریخ اور وقت منتخب کریں۔ ہم واٹس ایپ یا ایس ایم ایس پر تصدیق کریں گے۔"
+   },
+   "step1": {
+    "en": "Choose care",
+    "ur": "خدمت منتخب کریں"
+   },
+   "step2": {
+    "en": "Pick a day & time",
+    "ur": "دن اور وقت منتخب کریں"
+   },
+   "step3": {
+    "en": "Your child’s details",
+    "ur": "بچے کی تفصیلات"
+   },
+   "service": {
+    "en": "Service",
+    "ur": "خدمت"
+   },
+   "clinician": {
+    "en": "Clinician",
+    "ur": "ماہر"
+   },
+   "anyClinician": {
+    "en": "Any available clinician",
+    "ur": "کوئی بھی دستیاب ماہر"
+   },
+   "mode": {
+    "en": "Where",
+    "ur": "کہاں"
+   },
+   "modeClinic": {
+    "en": "At the clinic",
+    "ur": "کلینک میں"
+   },
+   "modeOnline": {
+    "en": "Online video",
+    "ur": "آن لائن ویڈیو"
+   },
+   "notOnline": {
+    "en": "This service is offered at the clinic only.",
+    "ur": "یہ خدمت صرف کلینک میں دستیاب ہے۔"
+   },
+   "date": {
+    "en": "Date",
+    "ur": "تاریخ"
+   },
+   "time": {
+    "en": "Time",
+    "ur": "وقت"
+   },
+   "childName": {
+    "en": "Child’s name",
+    "ur": "بچے کا نام"
+   },
+   "childAge": {
+    "en": "Child’s age",
+    "ur": "بچے کی عمر"
+   },
+   "agePh": {
+    "en": "e.g. 3 years 6 months",
+    "ur": "مثلاً 3 سال 6 ماہ"
+   },
+   "parentName": {
+    "en": "Your name",
+    "ur": "آپ کا نام"
+   },
+   "phone": {
+    "en": "Contact number",
+    "ur": "رابطہ نمبر"
+   },
+   "phonePh": {
+    "en": "e.g. 0300 1234567",
+    "ur": "مثلاً 0300 1234567"
+   },
+   "confirmVia": {
+    "en": "Send my confirmation by",
+    "ur": "تصدیق بھیجیں بذریعہ"
+   },
+   "whatsapp": {
+    "en": "WhatsApp",
+    "ur": "واٹس ایپ"
+   },
+   "sms": {
+    "en": "SMS",
+    "ur": "ایس ایم ایس"
+   },
+   "notes": {
+    "en": "Anything we should know?",
+    "ur": "کوئی اور بات جو ہمیں معلوم ہونی چاہیے؟"
+   },
+   "submit": {
+    "en": "Request appointment",
+    "ur": "اپائنٹمنٹ کی درخواست بھیجیں"
+   },
+   "summary": {
+    "en": "Your booking",
+    "ur": "آپ کی بکنگ"
+   },
+   "successTitle": {
+    "en": "Thank you! Your request is in.",
+    "ur": "شکریہ! آپ کی درخواست موصول ہو گئی ہے۔"
+   },
+   "successText": {
+    "en": "We’ll confirm your appointment by {via} shortly. Your reference number is",
+    "ur": "ہم جلد ہی {via} کے ذریعے آپ کی اپائنٹمنٹ کی تصدیق کریں گے۔ آپ کا ریفرنس نمبر ہے"
+   },
+   "sendWa": {
+    "en": "Also send details on WhatsApp",
+    "ur": "تفصیلات واٹس ایپ پر بھی بھیجیں"
+   },
+   "another": {
+    "en": "Book another appointment",
+    "ur": "ایک اور اپائنٹمنٹ بک کریں"
+   },
+   "concessionHint": {
+    "en": "Worried about fees?",
+    "ur": "فیس کی فکر ہے؟"
+   }
+  },
+  "concession": {
+   "title": {
+    "en": "Request a fee concession",
+    "ur": "فیس میں رعایت کی درخواست"
+   },
+   "lead": {
+    "en": "We believe every child deserves support. If fees are a barrier, tell us a little about your situation — confidentially.",
+    "ur": "ہمارا یقین ہے کہ ہر بچہ مدد کا حق دار ہے۔ اگر فیس رکاوٹ ہے تو ہمیں رازداری کے ساتھ اپنی صورتحال کے بارے میں بتائیں۔"
+   },
+   "privacyTitle": {
+    "en": "Your privacy comes first",
+    "ur": "آپ کی رازداری سب سے پہلے"
+   },
+   "privacyText": {
+    "en": "Everything you share on this form is confidential. It is seen only by the person who reviews concession requests, it is never shared with anyone else, and it is used only to decide your request. It does not affect the care your child receives.",
+    "ur": "اس فارم پر دی گئی تمام معلومات رازدارانہ ہیں۔ انہیں صرف وہ شخص دیکھتا ہے جو رعایت کی درخواستوں کا جائزہ لیتا ہے، یہ کسی اور سے شیئر نہیں کی جاتیں اور صرف آپ کی درخواست پر فیصلے کے لیے استعمال ہوتی ہیں۔ اس سے آپ کے بچے کی نگہداشت پر کوئی اثر نہیں پڑتا۔"
+   },
+   "policyTitle": {
+    "en": "How concessions work",
+    "ur": "رعایت کا طریقہ کار"
+   },
+   "whoCan": {
+    "en": "Who can apply",
+    "ur": "کون درخواست دے سکتا ہے"
+   },
+   "whoCanV": {
+    "en": "[e.g. families with limited income]",
+    "ur": "[مثلاً محدود آمدنی والے خاندان]"
+   },
+   "discount": {
+    "en": "Discount offered",
+    "ur": "رعایت کی مقدار"
+   },
+   "discountV": {
+    "en": "[percentage or fixed amount]",
+    "ur": "[فیصد یا مقررہ رقم]"
+   },
+   "docs": {
+    "en": "Documents needed",
+    "ur": "درکار دستاویزات"
+   },
+   "docsV": {
+    "en": "[e.g. none, or a simple income statement]",
+    "ur": "[مثلاً کوئی نہیں، یا آمدنی کا سادہ بیان]"
+   },
+   "reviewer": {
+    "en": "Reviewed by",
+    "ur": "جائزہ لینے والا"
+   },
+   "reviewerV": {
+    "en": "[name or role]",
+    "ur": "[نام یا عہدہ]"
+   },
+   "decision": {
+    "en": "Decision",
+    "ur": "فیصلہ"
+   },
+   "decisionV": {
+    "en": "By phone or WhatsApp within {days} working days",
+    "ur": "{days} کاروباری دنوں میں فون یا واٹس ایپ کے ذریعے"
+   },
+   "childSection": {
+    "en": "About your child",
+    "ur": "بچے کے بارے میں"
+   },
+   "requestSection": {
+    "en": "About your request",
+    "ur": "درخواست کے بارے میں"
+   },
+   "serviceNeeded": {
+    "en": "Service needed",
+    "ur": "مطلوبہ خدمت"
+   },
+   "reasonType": {
+    "en": "Main reason for the request",
+    "ur": "درخواست کی بنیادی وجہ"
+   },
+   "reason1": {
+    "en": "Limited household income",
+    "ur": "گھریلو آمدنی محدود ہے"
+   },
+   "reason2": {
+    "en": "More than one child needs therapy",
+    "ur": "ایک سے زیادہ بچوں کو تھراپی کی ضرورت ہے"
+   },
+   "reason3": {
+    "en": "Long-term therapy costs",
+    "ur": "طویل مدتی تھراپی کے اخراجات"
+   },
+   "reason4": {
+    "en": "Other",
+    "ur": "دیگر"
+   },
+   "reason": {
+    "en": "Tell us a little more",
+    "ur": "تھوڑی مزید تفصیل بتائیں"
+   },
+   "reasonPh": {
+    "en": "Share only what you feel comfortable sharing.",
+    "ur": "صرف اتنا بتائیں جتنا آپ مناسب سمجھیں۔"
+   },
+   "upload": {
+    "en": "Supporting document",
+    "ur": "معاون دستاویز"
+   },
+   "uploadHint": {
+    "en": "PDF, JPG or PNG, up to 5 MB",
+    "ur": "PDF، JPG یا PNG، زیادہ سے زیادہ 5 MB"
+   },
+   "uploadBtn": {
+    "en": "Choose a file",
+    "ur": "فائل منتخب کریں"
+   },
+   "uploadRemove": {
+    "en": "Remove",
+    "ur": "ہٹائیں"
+   },
+   "fileTooBig": {
+    "en": "This file is larger than 5 MB",
+    "ur": "یہ فائل 5 MB سے بڑی ہے"
+   },
+   "fileType": {
+    "en": "Please upload a PDF, JPG or PNG",
+    "ur": "براہِ کرم PDF، JPG یا PNG اپ لوڈ کریں"
+   },
+   "consent": {
+    "en": "I understand my information will be kept confidential and used only to review this request.",
+    "ur": "میں سمجھتا/سمجھتی ہوں کہ میری معلومات رازدارانہ رکھی جائیں گی اور صرف اس درخواست کے جائزے کے لیے استعمال ہوں گی۔"
+   },
+   "consentErr": {
+    "en": "Please tick this box to continue",
+    "ur": "جاری رکھنے کے لیے براہِ کرم اس خانے پر نشان لگائیں"
+   },
+   "submit": {
+    "en": "Send my request",
+    "ur": "درخواست بھیجیں"
+   },
+   "successTitle": {
+    "en": "Your request has been received",
+    "ur": "آپ کی درخواست موصول ہو گئی ہے"
+   },
+   "successText": {
+    "en": "Thank you for trusting us. We will let you know the decision by phone or WhatsApp within {days} working days.",
+    "ur": "ہم پر بھروسہ کرنے کا شکریہ۔ ہم {days} کاروباری دنوں میں فون یا واٹس ایپ کے ذریعے فیصلے سے آگاہ کریں گے۔"
+   }
+  },
+  "fees": {
+   "title": {
+    "en": "Fees & packages",
+    "ur": "فیس اور پیکجز"
+   },
+   "lead": {
+    "en": "Clear, upfront pricing — with packages for ongoing therapy and a concession option for families who need it.",
+    "ur": "واضح اور پیشگی فیس — مسلسل تھراپی کے لیے پیکجز اور ضرورت مند خاندانوں کے لیے رعایت کی سہولت۔"
+   },
+   "tableTitle": {
+    "en": "Session fees",
+    "ur": "سیشن فیس"
+   },
+   "colService": {
+    "en": "Service",
+    "ur": "خدمت"
+   },
+   "colFee": {
+    "en": "Fee (PKR)",
+    "ur": "فیس (روپے)"
+   },
+   "packagesTitle": {
+    "en": "Packages",
+    "ur": "پیکجز"
+   },
+   "popular": {
+    "en": "Most chosen",
+    "ur": "سب سے زیادہ منتخب"
+   },
+   "choose": {
+    "en": "Book this",
+    "ur": "یہ بک کریں"
+   },
+   "note": {
+    "en": "Fees are to be confirmed by Second Home and may change. Please ask us if you have any questions.",
+    "ur": "فیس کی تصدیق سیکنڈ ہوم کرے گا اور اس میں تبدیلی ممکن ہے۔ کسی بھی سوال کے لیے ہم سے رابطہ کریں۔"
+   },
+   "concessionTitle": {
+    "en": "Need help with fees?",
+    "ur": "فیس میں مدد چاہیے؟"
+   },
+   "concessionText": {
+    "en": "Families who find fees difficult can apply for a confidential concession. Applying will never affect your child’s care.",
+    "ur": "جن خاندانوں کے لیے فیس مشکل ہو وہ رازدارانہ رعایت کی درخواست دے سکتے ہیں۔ درخواست دینے سے بچے کی نگہداشت پر کبھی اثر نہیں پڑے گا۔"
+   }
+  },
+  "online": {
+   "title": {
+    "en": "Online video consultations",
+    "ur": "آن لائن ویڈیو مشاورت"
+   },
+   "lead": {
+    "en": "Expert assessment, therapy and follow-up — from the comfort of your own home.",
+    "ur": "ماہرانہ جانچ، تھراپی اور فالو اپ — اپنے گھر کے آرام میں۔"
+   },
+   "howTitle": {
+    "en": "How it works",
+    "ur": "یہ کیسے ہوتا ہے"
+   },
+   "s1t": {
+    "en": "Book online",
+    "ur": "آن لائن بک کریں"
+   },
+   "s1d": {
+    "en": "Choose “Online video” on the booking form.",
+    "ur": "بکنگ فارم میں \"آن لائن ویڈیو\" منتخب کریں۔"
+   },
+   "s2t": {
+    "en": "Get your link",
+    "ur": "لنک حاصل کریں"
+   },
+   "s2d": {
+    "en": "We send a video link on WhatsApp before your session.",
+    "ur": "سیشن سے پہلے ہم واٹس ایپ پر ویڈیو لنک بھیجتے ہیں۔"
+   },
+   "s3t": {
+    "en": "Join from home",
+    "ur": "گھر سے شامل ہوں"
+   },
+   "s3d": {
+    "en": "Tap the link on your phone, tablet or laptop.",
+    "ur": "فون، ٹیبلٹ یا لیپ ٹاپ پر لنک کھولیں۔"
+   },
+   "s4t": {
+    "en": "Follow-up",
+    "ur": "فالو اپ"
+   },
+   "s4d": {
+    "en": "Receive notes, home activities and next steps.",
+    "ur": "نوٹس، گھریلو سرگرمیاں اور اگلے اقدامات حاصل کریں۔"
+   },
+   "needTitle": {
+    "en": "What you’ll need",
+    "ur": "آپ کو کیا چاہیے"
+   },
+   "n1": {
+    "en": "A phone, tablet or laptop with a camera",
+    "ur": "کیمرے والا فون، ٹیبلٹ یا لیپ ٹاپ"
+   },
+   "n2": {
+    "en": "A steady internet connection",
+    "ur": "مستحکم انٹرنیٹ کنکشن"
+   },
+   "n3": {
+    "en": "A quiet, well-lit corner",
+    "ur": "ایک پُرسکون اور روشن کونا"
+   },
+   "n4": {
+    "en": "A few of your child’s favourite toys or books",
+    "ur": "بچے کے چند پسندیدہ کھلونے یا کتابیں"
+   },
+   "n5": {
+    "en": "A parent or caregiver nearby to help",
+    "ur": "مدد کے لیے والدین یا نگہداشت کرنے والا قریب ہو"
+   },
+   "servicesTitle": {
+    "en": "Services available online",
+    "ur": "آن لائن دستیاب خدمات"
+   },
+   "cta": {
+    "en": "Book an online session",
+    "ur": "آن لائن سیشن بک کریں"
+   }
+  },
+  "resources": {
+   "title": {
+    "en": "Parent resources",
+    "ur": "والدین کے لیے رہنمائی"
+   },
+   "lead": {
+    "en": "Short, friendly guides written by our clinicians, and answers to the questions parents ask us most.",
+    "ur": "ہمارے ماہرین کے لکھے مختصر اور آسان رہنما، اور وہ سوالات جو والدین ہم سے سب سے زیادہ پوچھتے ہیں۔"
+   },
+   "articlesTitle": {
+    "en": "Articles",
+    "ur": "مضامین"
+   },
+   "faqTitle": {
+    "en": "Frequently asked questions",
+    "ur": "اکثر پوچھے جانے والے سوالات"
+   },
+   "back": {
+    "en": "All parent resources",
+    "ur": "والدین کے لیے تمام رہنمائی"
+   },
+   "related": {
+    "en": "Related service",
+    "ur": "متعلقہ خدمت"
+   },
+   "disclaimer": {
+    "en": "This article is general guidance, not a diagnosis. If you are worried about your child, please speak to a qualified professional.",
+    "ur": "یہ مضمون عمومی رہنمائی ہے، تشخیص نہیں۔ اگر آپ اپنے بچے کے بارے میں فکرمند ہیں تو کسی مستند ماہر سے بات کریں۔"
+   }
+  },
+  "contact": {
+   "title": {
+    "en": "Visit or contact us",
+    "ur": "ہم سے ملیں یا رابطہ کریں"
+   },
+   "lead": {
+    "en": "We’re here to help. Drop by, call, or send us a WhatsApp message.",
+    "ur": "ہم مدد کے لیے حاضر ہیں۔ تشریف لائیں، کال کریں یا واٹس ایپ پیغام بھیجیں۔"
+   },
+   "address": {
+    "en": "Address",
+    "ur": "پتہ"
+   },
+   "hours": {
+    "en": "Opening hours",
+    "ur": "اوقاتِ کار"
+   },
+   "phone": {
+    "en": "Phone",
+    "ur": "فون"
+   },
+   "email": {
+    "en": "Email",
+    "ur": "ای میل"
+   },
+   "directions": {
+    "en": "Get directions",
+    "ur": "راستہ دیکھیں"
+   },
+   "formTitle": {
+    "en": "Send us a quick message",
+    "ur": "ہمیں فوری پیغام بھیجیں"
+   },
+   "formText": {
+    "en": "Your message opens in WhatsApp, ready to send.",
+    "ur": "آپ کا پیغام واٹس ایپ میں کھل جائے گا، بھیجنے کے لیے تیار۔"
+   },
+   "name": {
+    "en": "Your name",
+    "ur": "آپ کا نام"
+   },
+   "message": {
+    "en": "Your message",
+    "ur": "آپ کا پیغام"
+   },
+   "send": {
+    "en": "Send on WhatsApp",
+    "ur": "واٹس ایپ پر بھیجیں"
+   }
+  },
+  "footer": {
+   "about": {
+    "en": "An autism, speech, ABA and occupational therapy centre in Lahore — a second home for every child we work with. Learn · Play · Grow · Belong.",
+    "ur": "لاہور میں چائلڈ ڈویلپمنٹ، اسپیچ، اے بی اے اور آکیوپیشنل تھراپی سینٹر — ہر بچے کے لیے دوسرا گھر۔"
+   },
+   "explore": {
+    "en": "Explore",
+    "ur": "دیکھیں"
+   },
+   "families": {
+    "en": "For families",
+    "ur": "خاندانوں کے لیے"
+   },
+   "reach": {
+    "en": "Reach us",
+    "ur": "رابطہ"
+   },
+   "follow": {
+    "en": "Find us on",
+    "ur": "ہمیں یہاں تلاش کریں"
+   },
+   "review": {
+    "en": "Leave us a Google review",
+    "ur": "گوگل پر ریویو دیں"
+   },
+   "rights": {
+    "en": "All rights reserved.",
+    "ur": "جملہ حقوق محفوظ ہیں۔"
+   }
+  },
+  "notFound": {
+   "title": {
+    "en": "This page wandered off",
+    "ur": "یہ صفحہ کہیں کھو گیا"
+   },
+   "text": {
+    "en": "Let’s get you back home.",
+    "ur": "آئیے آپ کو واپس ہوم پیج پر لے چلیں۔"
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+rules_version = '2';
+
+// Supporting documents for fee concession requests (PDF, JPG or PNG, up to 5 MB).
+// Families can upload but never list or download; only staff can read.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /concessions/{requestId}/{fileName} {
+      allow read, delete: if request.auth != null && request.auth.token.staff == true;
+      allow create: if request.resource.size <= 5 * 1024 * 1024
+                    && request.resource.contentType.matches('application/pdf|image/jpeg|image/png');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

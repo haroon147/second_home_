@@ -9,3 +9,10 @@ dist
 
 .vercel
 .env*
+
+# Firebase
+.firebase/
+backend/**/node_modules
+
+# Android build reports (Android Gradle Plugin 9)
+mobile/android/build/

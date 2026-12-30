@@ -1,56 +1,38 @@
-# Second Home – Website
+# Second Home Autism Center
 
-The website for **Second Home Autism Center**, Park View City, Lahore. *Learn · Play · Grow · Belong.*
+Website, mobile app and backend for **Second Home Autism Center**, Park View City, Lahore. *Learn · Play · Grow · Belong.*
 
-This is the **frontend only**, built with React + Vite + Tailwind CSS v4. It works in **English and اردو**: the Urdu version uses a Nastaliq font and right-to-left layout.
+| Folder | What it is | Tech |
+| --- | --- | --- |
+| [`web/`](web/) | Public website, live at https://second-home-eight.vercel.app | React + Vite + Tailwind CSS, hosted on Vercel |
+| [`mobile/`](mobile/) | Android and iOS app | Flutter |
+| [`backend/`](backend/) | Database, file storage and security rules | Firebase (Firestore, Storage) |
 
-## Pages
+## Shared content
 
-| Page | Route |
-| --- | --- |
-| Home | `/` |
-| Services (10), each with its own page: description, who it helps, what a session looks like, **Book now** | `/services`, `/services/:slug` |
-| Team: profiles with qualifications, experience and services | `/team` |
-| Online booking: service, clinician, date, time, child's name and age, contact number, WhatsApp or SMS confirmation | `/book` |
-| Confidential fee concession form, with an optional document upload and a privacy notice | `/concession` |
-| Fees & packages, with a note about concessions | `/fees` |
-| Online video consultations | `/online` |
-| Parent resources: articles and FAQs | `/resources`, `/resources/:slug` |
-| Contact & location: map, timings, phone, WhatsApp | `/contact` |
-
-## Run it
+Services, team, fees, articles and all English/Urdu text live in `web/src/data/`.
+The app uses the same content: after editing those files, run
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in /dist
+node mobile/tool/export_content.mjs
 ```
 
-## Logo
+to refresh `mobile/assets/data/content.json`.
 
-Save the logo as `public/logo.jpeg`. It is used in the header, the footer and as the browser icon. Until the file is there, the site shows a simple drawn mark instead.
+## Quick start
 
-## Styling
+```bash
+# Website
+cd web && npm install && npm run dev
 
-Tailwind CSS v4. The brand colours (taken from the logo), fonts and animations are defined in the `@theme` block in `src/index.css`, along with a few shared component classes (`btn`, `input`, `card`, `kicker`). Use `rtl:` for right-to-left tweaks and the custom `ur:` variant for Urdu-only styles.
+# Mobile app
+cd mobile && flutter pub get && flutter run
 
-## Adding Second Home's details
+# Backend (local emulators)
+cd backend && firebase emulators:start
+```
 
-All the content is in `src/data/`. Anything in `[square brackets]` is a placeholder waiting for Second Home's information:
+## Deploying the website
 
-- `clinic.js`: address and phone (both already filled in from the logo), WhatsApp number (assumed to be the same as the phone number), email, timings, booking time slots, social links, number of days for a concession decision
-- `team.js`: names, photos (put them in `public/team/` and set `photo`), qualifications, experience
-- `fees.js`: session fees and package prices
-- `services.js`: service text (OT and physician names to be added)
-- `resources.js`: articles and FAQs (to be reviewed by the clinicians)
-- `strings.js`: all interface text in English and Urdu, including the concession policy
-
-## Forms
-
-There is no backend yet. The booking and concession forms check what's entered and show a confirmation. The booking confirmation also lets parents send their request to the clinic on WhatsApp. The contact form opens WhatsApp with the message already filled in.
-
-To make the forms send data somewhere (for example Formspree, an email service or your own API), edit `src/lib/submit.js`.
-
-## Deployment
-
-`npm run build` produces a static site you can host on Netlify, Vercel, GitHub Pages or any web host. Because the site uses client-side routing, every path has to serve `index.html`. On Netlify, add a `_redirects` file containing `/* /index.html 200`. Vercel handles this automatically for Vite projects.
+From `web/`: `npx vercel --prod`. If you connect the GitHub repo to Vercel, set the project's
+**Root Directory** to `web` in Vercel → Settings → General.
