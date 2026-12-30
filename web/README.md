@@ -18,6 +18,17 @@ This is the **frontend only**, built with React + Vite + Tailwind CSS v4. It wor
 | Parent resources: articles and FAQs | `/resources`, `/resources/:slug` |
 | Contact & location: map, timings, phone, WhatsApp | `/contact` |
 
+## Staff panels
+
+Two private areas, loaded only when opened (code in `src/admin/`), using the same logins as the staff app:
+
+| Link | Who | What |
+|---|---|---|
+| `/secondhomeadmin` | the one clinic admin (`admin@secondhome.com`) | dashboard and revenue, all bookings and their actions, doctors (logins, services, weekly timings, leave days), services and fees, website content (articles, FAQs, packages, service texts), clinic and payment settings, registered parents, doctor accounts, concession requests, change password, fill in missing content |
+| `/secondhomedoctor` | doctors added by the admin | their own bookings (today, requests, upcoming, past) with confirm / payment / done / no-show / cancel, returning-patient history, payment proofs, leave days, change password |
+
+Both show new bookings live while open. What each person may read or change is enforced by `backend/firestore.rules`.
+
 ## Run it
 
 ```bash

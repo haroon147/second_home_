@@ -1,0 +1,12 @@
+﻿{
+  "name": "second-home-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "firebase emulators:exec --config ../backend/firebase.json --only auth,firestore --project demo-second-home \"node run.mjs\""
+  },
+  "devDependencies": {
+    "firebase": "^12.19.0",
+    "playwright-core": "^1.58.0"
+  }
+}

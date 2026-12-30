@@ -1,6 +1,7 @@
-﻿<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Fonts are downloaded on first launch -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Firebase and fonts need the network; notifications alert staff about new bookings -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="Second Home"
         android:name="${applicationName}"

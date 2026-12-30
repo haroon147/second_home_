@@ -1,13 +1,27 @@
 import { Link } from 'react-router-dom';
 import { useLang, usePageTitle } from '../i18n';
-import { getService } from '../data/services';
+import { getService, services } from '../data/services';
 import { packages, sessionFees } from '../data/fees';
 import { CheckList, PageHero } from '../components/Bits';
 import { ArrowIcon, LockIcon } from '../components/Icons';
+import { formatFee, useLive } from '../lib/live';
 
 export default function Fees() {
-  const { t, L } = useLang();
+  const { t, L, lang } = useLang();
   usePageTitle(t('fees.title'));
+  const { services: live } = useLive();
+  // Live fee (set by the admin in the staff app) wins over the built-in placeholder.
+  const feeOf = (f) => {
+    const s = live[f.slug];
+    if (typeof s?.fee === 'number' && s.fee > 0) return formatFee(s.fee, lang);
+    return /\[/.test(f.fee) ? t('book.feeAtClinic') : f.fee;
+  };
+  // Once the admin's list has loaded it decides which services are shown (added, hidden or deleted ones
+  // included); before that the built-in list is used. Rows without a known service are skipped.
+  const rows = (Object.keys(live).length
+    ? services.map((s) => sessionFees.find((f) => f.slug === s.slug) || { slug: s.slug, fee: '[', unit: s.unit })
+    : sessionFees
+  ).filter((f) => getService(f.slug) && live[f.slug]?.active !== false);
   const sub = 'mb-6 text-[clamp(1.4rem,2.4vw,1.9rem)]';
 
   return (
@@ -47,7 +61,7 @@ export default function Fees() {
                 </tr>
               </thead>
               <tbody>
-                {sessionFees.map((f) => {
+                {rows.map((f) => {
                   const s = getService(f.slug);
                   return (
                     <tr key={f.slug} className="transition-colors hover:bg-paper">
@@ -57,7 +71,7 @@ export default function Fees() {
                         </Link>
                       </th>
                       <td>
-                        <strong>{f.fee}</strong> <span className="text-sm text-muted">{L(f.unit)}</span>
+                        <strong>{feeOf(f)}</strong> <span className="text-sm text-muted">{L(live[f.slug]?.unit || f.unit)}</span>
                       </td>
                       <td className="text-end">
                         <Link to={`/book?service=${s.slug}`} className="link-arrow">{t('common.bookNow')} <ArrowIcon /></Link>

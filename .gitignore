@@ -16,3 +16,7 @@ backend/**/node_modules
 
 # Android build reports (Android Gradle Plugin 9)
 mobile/android/build/
+mobile/android/.kotlin/
+
+# End-to-end test output
+e2e/screenshots/

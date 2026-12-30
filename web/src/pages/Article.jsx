@@ -6,6 +6,26 @@ import { CheckList, PageHero, SideCard } from '../components/Bits';
 import { ArrowIcon } from '../components/Icons';
 import NotFound from './NotFound';
 
+/**
+ * Article text written in the staff app: blocks separated by a blank line,
+ * "## " starts a heading, lines starting with "- " make a list.
+ */
+export function parseBody(text) {
+  const out = [];
+  for (const block of String(text).replace(/\r/g, '').split(/\n\s*\n/)) {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) continue;
+    const s = {};
+    if (lines[0].startsWith('## ')) s.h = lines.shift().slice(3).trim();
+    const items = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2).trim());
+    const prose = lines.filter((l) => !l.startsWith('- ')).join(' ');
+    if (prose) s.p = prose;
+    if (items.length) s.list = items;
+    out.push(s);
+  }
+  return out;
+}
+
 export default function Article() {
   const { slug } = useParams();
   const { t, L } = useLang();
@@ -25,11 +45,11 @@ export default function Article() {
       <section className="py-20">
         <div className="wrap grid items-start gap-12 lg:grid-cols-[1fr_360px]">
           <article className="text-[1.08rem]">
-            {a.sections.map((s, i) => (
+            {(L(a.body) ? parseBody(L(a.body)) : a.sections).map((s, i) => (
               <div key={i}>
                 {s.h && <h2 className="mt-9 mb-4 text-[1.55rem]">{L(s.h)}</h2>}
                 {s.p && <p className={i === 0 ? 'text-xl' : ''}>{L(s.p)}</p>}
-                {s.list && <CheckList items={L(s.list)} className="mb-4" />}
+                {s.list && <CheckList items={Array.isArray(s.list) ? s.list : L(s.list)} className="mb-4" />}
               </div>
             ))}
             <p className="mt-6 rounded-[14px] bg-sun-soft px-[18px] py-3 text-sm text-muted">{t('resources.disclaimer')}</p>

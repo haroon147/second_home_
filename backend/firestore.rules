@@ -1,74 +1,231 @@
 rules_version = '2';
 
-// Starting point for Second Home's data. Tested by test/rules.test.mjs (npm test).
-// Note: `service` is a reserved word here, so that field is read as data['service'].
-// - Families (website and app) can CREATE a booking or concession request, never read or change one.
-// - Only clinic staff can read and update requests. A staff member is a signed-in user
-//   with the custom claim { staff: true } (set it with the Admin SDK).
+// Second Home – who can read and write what. Tested by test/rules.test.mjs (npm test).
+//
+// Who is who:
+//   admin   – exactly ONE fixed account, admin@secondhome.com (signs in to the staff app).
+//             Recognised by its email, so nobody can be given or claim admin rights.
+//   doctor  – created by the admin in the staff app: users/{uid}.role == 'doctor'.
+//   patient – signs up on the website: users/{uid}.role == 'patient'.
+// A switched-off doctor (active == false) loses all access.
+// Note: `service` is a reserved word in this language, so that field is read as data['service'].
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isStaff() {
-      return request.auth != null && request.auth.token.staff == true;
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+    // db('services/x') → the full document path. ($(...) would insert 'services/x' as ONE segment.)
+    function db(p) { return path('/databases/' + database + '/documents/' + p); }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function hasProfile() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email == 'admin@secondhome.com'
+          && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function isDoctor() { return !isAdmin() && hasProfile() && me().role == 'doctor' && me().active == true; }
+    function isStaff() { return isAdmin() || isDoctor(); }
+
+    function isPkPhone(v) { return v is string && v.matches('^(\\+92|92|0)3[0-9]{9}$'); }
+    function text(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function optText(v, max) { return v is string && v.size() <= max; }
+    function isDate(v) { return v is string && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+    function isTime(v) { return v is string && v.matches('^[0-9]{2}:[0-9]{2}$'); }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // Clinic-wide settings (phone, address, bank details, payment options...).
+    match /config/clinic {
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
-    function isPkPhone(v) {
-      return v is string && v.matches('^(\\+92|92|0)3[0-9]{9}$');
+    // ---------- people ----------
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+
+      allow create: if
+        // A patient signing up on the website
+        (signedIn() && request.auth.uid == uid && !isAdmin()
+          && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'phone', 'active', 'createdAt'])
+          && request.resource.data.role == 'patient'
+          && request.resource.data.active == true
+          && text(request.resource.data.name, 100)
+          && request.resource.data.email == request.auth.token.email
+          && (request.resource.data.phone == '' || isPkPhone(request.resource.data.phone))
+          && request.resource.data.createdAt == request.time)
+        // The admin adding a doctor (never a profile for the admin account itself)
+        || (isAdmin() && uid != request.auth.uid
+          && request.resource.data.role in ['doctor', 'patient']
+          && request.resource.data.active is bool
+          && text(request.resource.data.name, 100));
+
+      allow update: if (isAdmin() && request.resource.data.role in ['doctor', 'patient'])
+        || (signedIn() && request.auth.uid == uid
+            && changed().hasOnly(['name', 'phone', 'updatedAt'])
+            && text(request.resource.data.name, 100)
+            && (request.resource.data.phone == '' || isPkPhone(request.resource.data.phone)));
+      allow delete: if false;
+    }
+    // Public doctor profiles and timings (no private details here).
+    match /doctors/{doctorId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isDoctor() && request.auth.uid == doctorId && changed().hasOnly(['offDates', 'updatedAt']));
     }
 
-    function shortText(v, max) {
-      return v is string && v.size() > 0 && v.size() <= max;
+    // Services with their current fee (admin-controlled).
+    match /services/{slug} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+                   && request.resource.data.fee is number && request.resource.data.fee >= 0
+                   && request.resource.data.active is bool;
+      allow delete: if isAdmin();
     }
 
-    // Optional text: may be missing or empty, never longer than max.
-    function optText(data, key, max) {
-      return !(key in data) || (data[key] is string && data[key].size() <= max);
+    // ---------- bookings ----------
+    // Booked times per doctor per day: public, but only times (no names).
+    // A visitor can only ADD one time, and only together with the booking that uses it.
+    match /slots/{slotId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['doctorId', 'date', 'taken', 'lastBookingId'])
+                    && slotId == request.resource.data.doctorId + '_' + request.resource.data.date
+                    && request.resource.data.taken is list && request.resource.data.taken.size() == 1
+                    && existsAfter(db('bookings/' + request.resource.data.lastBookingId))
+                    && getAfter(db('bookings/' + request.resource.data.lastBookingId)).data.time == request.resource.data.taken[0];
+      allow update: if isStaff()
+        || (request.resource.data.keys().hasOnly(['doctorId', 'date', 'taken', 'lastBookingId'])
+            && request.resource.data.doctorId == resource.data.doctorId
+            && request.resource.data.date == resource.data.date
+            && request.resource.data.taken.size() == resource.data.taken.size() + 1
+            && request.resource.data.taken.hasAll(resource.data.taken)
+            && existsAfter(db('bookings/' + request.resource.data.lastBookingId))
+            && !(getAfter(db('bookings/' + request.resource.data.lastBookingId)).data.time in resource.data.taken)
+            && getAfter(db('bookings/' + request.resource.data.lastBookingId)).data.time in request.resource.data.taken);
+      allow delete: if isStaff();
     }
 
     match /bookings/{id} {
-      allow read, update, delete: if isStaff();
+      allow read: if isStaff() || (signedIn() && resource.data.patientUid == request.auth.uid);
+
       allow create: if request.resource.data.keys().hasOnly(
-                         ['reference', 'service', 'clinician', 'mode', 'date', 'time', 'childName', 'childAge',
-                          'parentName', 'phone', 'confirmVia', 'notes', 'language', 'source', 'createdAt', 'status'])
-                    && shortText(request.resource.data.reference, 20)
-                    && shortText(request.resource.data['service'], 80)
-                    && shortText(request.resource.data.clinician, 40)
-                    && request.resource.data.mode in ['clinic', 'online']
-                    && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-                    && request.resource.data.time is string && request.resource.data.time.matches('^[0-9]{2}:[0-9]{2}$')
-                    && request.resource.data.confirmVia in ['whatsapp', 'sms']
-                    && shortText(request.resource.data.childName, 100)
-                    && shortText(request.resource.data.childAge, 60)
-                    && shortText(request.resource.data.parentName, 100)
-                    && isPkPhone(request.resource.data.phone)
-                    && optText(request.resource.data, 'notes', 2000)
-                    && optText(request.resource.data, 'language', 5)
-                    && request.resource.data.source in ['web', 'app']
-                    && request.resource.data.status == 'new'
-                    && request.resource.data.createdAt == request.time;
+                         ['reference', 'patientUid', 'service', 'doctorId', 'doctorName', 'mode', 'date', 'time',
+                          'childName', 'childAge', 'parentName', 'phone', 'confirmVia', 'notes', 'language', 'source', 'fee',
+                          'paymentMethod', 'paymentStatus', 'paymentProofPath', 'status', 'createdAt'])
+                    && validBooking(request.resource.data, id);
+
+      // Doctor manages their own bookings; admin manages all.
+      allow update: if (isAdmin() || (isDoctor() && resource.data.doctorId == request.auth.uid))
+                    && changed().hasOnly(['status', 'paymentStatus', 'staffNote', 'updatedAt', 'updatedBy'])
+                    && request.resource.data.status in ['pending', 'confirmed', 'completed', 'no_show', 'cancelled', 'rejected']
+                    && request.resource.data.paymentStatus in ['unpaid', 'submitted', 'verified', 'rejected']
+                    && request.resource.data.updatedBy == request.auth.uid
+                    && optText(request.resource.data.get('staffNote', ''), 2000);
+      allow delete: if isAdmin();
     }
 
-    // Concession requests are confidential: no public reads, staff only.
+    function validBooking(b, id) {
+      let svc = get(db('services/' + b['service'])).data;
+      let doc = get(db('doctors/' + b.doctorId)).data;
+      let clinic = get(db('config/clinic')).data;
+      let slotPath = db('slots/' + b.doctorId + '_' + b.date);
+      return text(b.reference, 20)
+        && (b.patientUid == null || (signedIn() && b.patientUid == request.auth.uid))
+        && svc.active == true && b.fee == svc.fee
+        && doc.active == true && b['service'] in doc.services && b.doctorName == doc.name
+        && (b.mode == 'clinic' || (b.mode == 'online' && svc.online == true))
+        && isDate(b.date) && isTime(b.time)
+        && text(b.childName, 100) && text(b.childAge, 60) && text(b.parentName, 100)
+        && isPkPhone(b.phone) && optText(b.notes, 2000) && optText(b.language, 5)
+        && b.get('confirmVia', 'whatsapp') in ['whatsapp', 'sms']
+        && b.source in ['web', 'app']
+        && b.status == 'pending'
+        && ((b.paymentMethod == 'bank' && clinic.bankTransfer == true && b.paymentStatus == 'submitted'
+              && b.paymentProofPath == 'uploads/pay_' + id
+              && exists(db('uploads/pay_' + id)))
+            || (b.paymentMethod == 'clinic' && clinic.payAtClinic == true && b.paymentStatus == 'unpaid'
+              && b.paymentProofPath == ''))
+        // The booking must claim its time slot in the same write, and the slot must have been free.
+        && b.time in getAfter(slotPath).data.taken
+        && getAfter(slotPath).data.lastBookingId == id
+        && (!exists(slotPath) || !(b.time in get(slotPath).data.taken))
+        && b.createdAt == request.time;
+    }
+
+    // ---------- fee concessions (confidential: admin only) ----------
     match /concessions/{id} {
-      allow read, update, delete: if isStaff();
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+                    && changed().hasOnly(['status', 'reviewNote', 'updatedAt', 'updatedBy'])
+                    && request.resource.data.status in ['new', 'approved', 'declined'];
+      allow delete: if isAdmin();
       allow create: if request.resource.data.keys().hasOnly(
                          ['childName', 'childAge', 'parentName', 'phone', 'service', 'reasonType', 'reason',
-                          'consent', 'documentPath', 'language', 'source', 'createdAt', 'status'])
-                    && shortText(request.resource.data.childName, 100)
-                    && shortText(request.resource.data.childAge, 60)
-                    && shortText(request.resource.data.parentName, 100)
+                          'consent', 'documentPath', 'language', 'source', 'patientUid', 'createdAt', 'status'])
+                    && text(request.resource.data.childName, 100)
+                    && text(request.resource.data.childAge, 60)
+                    && text(request.resource.data.parentName, 100)
                     && isPkPhone(request.resource.data.phone)
-                    && shortText(request.resource.data['service'], 80)
+                    && text(request.resource.data['service'], 80)
                     && request.resource.data.reasonType in ['reason1', 'reason2', 'reason3', 'reason4']
-                    && optText(request.resource.data, 'reason', 4000)
-                    && optText(request.resource.data, 'language', 5)
-                    && (!('documentPath' in request.resource.data)
-                        || request.resource.data.documentPath == ''
-                        || request.resource.data.documentPath.matches('^concessions/' + id + '/[^/]{1,100}$'))
+                    && optText(request.resource.data.get('reason', ''), 4000)
+                    && optText(request.resource.data.get('language', ''), 5)
+                    && (request.resource.data.get('documentPath', '') == ''
+                        || (request.resource.data.documentPath == 'uploads/con_' + id && exists(db('uploads/con_' + id))))
+                    && (request.resource.data.get('patientUid', null) == null
+                        || (signedIn() && request.resource.data.patientUid == request.auth.uid))
                     && request.resource.data.source in ['web', 'app']
                     && request.resource.data.consent == true
                     && request.resource.data.status == 'new'
                     && request.resource.data.createdAt == request.time;
+    }
+
+    // ---------- uploaded files, kept in Firestore (no Firebase Storage needed) ----------
+    // uploads/pay_{bookingId}     payment proof      → staff can read
+    // uploads/con_{concessionId}  concession document → admin only
+    // The file itself is base64 text split over uploads/{id}/chunks/0..9 (≤ 700,000 characters each).
+    // Files can be added but never replaced; only the admin can delete them.
+    function uploadKindOk(id, kind) {
+      return (kind == 'payment' && id.matches('^pay_[A-Za-z0-9]{10,40}$'))
+          || (kind == 'concession' && id.matches('^con_[A-Za-z0-9]{10,40}$'));
+    }
+    function canReadUpload(kind) { return (kind == 'payment' && isStaff()) || isAdmin(); }
+
+    match /uploads/{id} {
+      allow read: if canReadUpload(resource.data.kind);
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'name', 'type', 'size', 'chunks', 'createdAt'])
+                    && uploadKindOk(id, request.resource.data.kind)
+                    && text(request.resource.data.name, 100)
+                    && request.resource.data.type in ['image/jpeg', 'image/png', 'application/pdf']
+                    && request.resource.data.size is int
+                    && request.resource.data.size > 0 && request.resource.data.size <= 5 * 1024 * 1024
+                    && request.resource.data.chunks is int
+                    && request.resource.data.chunks >= 1 && request.resource.data.chunks <= 10
+                    && request.resource.data.createdAt == request.time;
+      allow delete: if isAdmin();
+
+      match /chunks/{n} {
+        allow read: if canReadUpload(get(db('uploads/' + id)).data.kind);
+        allow create: if request.resource.data.keys().hasOnly(['data'])
+                      && request.resource.data.data is string
+                      && request.resource.data.data.size() > 0 && request.resource.data.data.size() <= 700000
+                      && n.matches('^[0-9]$')
+                      && int(n) < getAfter(db('uploads/' + id)).data.chunks;
+        allow delete: if isAdmin();
+      }
+    }
+
+    // ---------- website content (admin edits it in the staff app) ----------
+    match /articles/{slug} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /faqs/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /packages/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
     // Anything else is closed.
