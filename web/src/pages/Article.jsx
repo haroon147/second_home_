@@ -10,7 +10,7 @@ import NotFound from './NotFound';
  * Article text written in the staff app: blocks separated by a blank line,
  * "## " starts a heading, lines starting with "- " make a list.
  */
-export function parseBody(text) {
+function parseBody(text) {
   const out = [];
   for (const block of String(text).replace(/\r/g, '').split(/\n\s*\n/)) {
     const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);

@@ -329,7 +329,7 @@ await check('bank transfer: shows the bank details and needs a proof', async () 
   await go('/book');
   await pickSlot({ service: 'occupational-therapy', dayIndex: 2 });
   await fillChild('Ali', '4 years');
-  await page.locator('#paymentMethod [role=radio]', { hasText: 'Bank transfer' }).click();
+  await page.locator('#paymentMethod [role=radio]', { hasText: 'Online payment to the clinic' }).click();
   await page.getByText('Meezan Bank').waitFor();
   await page.getByText('PK00MEZN0000000123456789').waitFor();
   await page.getByRole('button', { name: /Request appointment/ }).click();
@@ -553,6 +553,60 @@ await check('phone-size screen: header fits, account button visible', async () =
   await page.locator('header').screenshot({ path: 'screenshots/header-phone.png' });
 });
 
+console.log('\nWebsite: three ways to pay');
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+const payRadio = (name) => page.locator('#paymentMethod [role=radio]', { hasText: name });
+let toDoctorBooking;
+await check('admin switches on “online transfer to the doctor”; Dr Ayesha has her own account', async () => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await go('/account');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await updateDoc(doc(admin.db, 'config/clinic'), { payToDoctor: true });
+  await updateDoc(doc(admin.db, 'doctors', doctorUid), {
+    payAccount: { bankName: 'JazzCash', accountTitle: 'Ayesha Khan', accountNumber: '0300-7654321', iban: '' }, updatedAt: serverTimestamp(),
+  });
+});
+await check('all three ways show; a transfer to the doctor shows her own account and needs a screenshot', async () => {
+  await go('/book');
+  await pickSlot({ doctorName: 'Dr Ayesha Khan', dayIndex: 4 });
+  await payRadio('Online transfer to the doctor').waitFor();
+  expect((await page.locator('#paymentMethod [role=radio]').count()) === 3, 'expected 3 ways to pay');
+  await payRadio('Online transfer to the doctor').click();
+  await page.getByText('Send the fee to Dr Ayesha Khan’s account').waitFor();
+  await page.getByText('0300-7654321').waitFor();
+  expect((await page.getByText('Meezan Bank').count()) === 0, 'the clinic account is shown for a transfer to the doctor');
+  await fillChild('Mahnoor', '5 years');
+  await page.fill('#parentName', 'Mahnoor’s mother');
+  await page.fill('#phone', '03004445556');
+  await page.getByRole('button', { name: /Request appointment/ }).click();
+  await page.getByText('Please upload your payment proof').waitFor();
+  await page.setInputFiles('#proof', { name: 'jazzcash.png', mimeType: 'image/png', buffer: PNG });
+  await page.getByRole('button', { name: /Request appointment/ }).click();
+  await page.getByText('Thank you! Your request is in.').waitFor();
+  await page.getByText('We’ll check your payment and confirm.').waitFor();
+  const q = await getDocs(query(collection(admin.db, 'bookings'), where('childName', '==', 'Mahnoor')));
+  toDoctorBooking = { id: q.docs[0].id, ...q.docs[0].data() };
+  expect(toDoctorBooking.paymentMethod === 'doctor' && toDoctorBooking.paymentStatus === 'submitted', 'saved as ' + toDoctorBooking.paymentMethod);
+  expect(toDoctorBooking.doctorId === doctorUid && toDoctorBooking.paymentProofPath === `uploads/pay_${toDoctorBooking.id}`, 'wrong doctor or proof');
+});
+await check('busy day: “pay at the clinic” is switched off on that date only', async () => {
+  await go('/book');
+  await chooseService('counselling');
+  await chooseDoctor('Dr Ayesha Khan');
+  const days = page.locator('#date [role=radio]');
+  await days.nth(6).waitFor();
+  const busy = await days.nth(5).getAttribute('data-date');
+  const other = await days.nth(6).getAttribute('data-date');
+  await updateDoc(doc(admin.db, 'config/clinic'), { payOff: { clinic: [busy] } });
+  await page.locator(`#date [data-date="${busy}"]`).click();
+  await page.getByText('Not available on this day: Pay at the clinic.').waitFor();
+  await payRadio('Online payment to the clinic').waitFor();
+  expect((await payRadio('Pay at the clinic').count()) === 0, 'pay at the clinic offered on a busy day');
+  await page.locator(`#date [data-date="${other}"]`).click();
+  await payRadio('Pay at the clinic').waitFor();
+  expect((await page.getByText(/Not available on this day/).count()) === 0, 'busy-day note on a normal day');
+});
+
 // ======================= staff panels on the website =======================
 // Expected wallet numbers, worked out here independently of the website's code.
 async function expectedEarnings(doctorId) {
@@ -702,6 +756,28 @@ await check('revenue: dashboard and Revenue page show today / week / month / all
   await ap.getByRole('button', { name: /This month/ }).getByText(x.month).waitFor();
   await ap.screenshot({ path: 'screenshots/admin-revenue.png' });
 });
+await check('clinic settings: three ways to pay, and busy days saved straight away', async () => {
+  await A('/clinic');
+  await ap.getByText('🩺 Online transfer to the doctor').waitFor();
+  await ap.getByText(/^1 of \d+$/).waitFor(); // doctors with their own account
+  const field = ap.getByLabel('Day without Pay at the clinic');
+  await field.waitFor(); // open: the busy day set earlier is listed
+  const box = field.locator('xpath=ancestor::details');
+  const d = new Date();
+  d.setDate(d.getDate() + 12);
+  const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  await field.fill(day);
+  await box.getByRole('button', { name: 'Switch off on this day' }).click();
+  const offDays = async () => (await getDoc(doc(admin.db, 'config/clinic'))).data().payOff?.clinic || [];
+  await until(async () => (await offDays()).includes(day), 'busy day not saved');
+  await ap.screenshot({ path: 'screenshots/admin-clinic-payments.png' });
+  while ((await box.getByRole('button', { name: /^Remove / }).count()) > 0) {
+    const n = (await offDays()).length;
+    await box.getByRole('button', { name: /^Remove / }).first().click();
+    await until(async () => (await offDays()).length < n, 'busy day not removed');
+  }
+  expect((await offDays()).length === 0, 'busy days left over');
+});
 await check('admin panel on a phone: menu opens', async () => {
   await ap.setViewportSize({ width: 390, height: 844 });
   await A();
@@ -766,6 +842,53 @@ await check('doctor wallet shows only their own payments', async () => {
   expect((await dp.getByText('by doctor').count()) === 0, 'doctor sees the split by doctor');
   expect(mine.total !== all.total || mine.count === all.count, 'test data should include other doctors');
   await dp.screenshot({ path: 'screenshots/doctor-wallet.png' });
+});
+await check('payment proof: admin and doctor see the picture, open it full size, and the doctor accepts it', async () => {
+  // Put the bank booking back to "proof to check" (as “Undo paid” does).
+  await updateBooking(admin, bankBooking, { paymentStatus: 'submitted' });
+  const card = (p) => p.getByRole('region', { name: 'Check the payment proof' });
+  const pictureShown = (p) => card(p).locator('img').evaluate((img) => img.complete && img.naturalWidth > 0);
+  // Admin
+  await A(`/bookings/${bankBooking.id}`);
+  await card(ap).getByText('Rs 4,000').waitFor();
+  await card(ap).getByRole('button', { name: /Payment received/ }).waitFor();
+  await until(() => pictureShown(ap), 'admin cannot see the proof picture');
+  // Doctor
+  await D(`/bookings/${bankBooking.id}`);
+  await card(dp).getByText(`Ref ${bankBooking.reference}`).waitFor();
+  await until(() => pictureShown(dp), 'doctor cannot see the proof picture');
+  await card(dp).getByRole('button', { name: '🔍 Full size' }).click();
+  const viewer = dp.getByRole('dialog', { name: 'Payment proof, full size' });
+  await viewer.waitFor();
+  await dp.screenshot({ path: 'screenshots/proof-full-size.png' });
+  await dp.keyboard.press('Escape');
+  await viewer.waitFor({ state: 'detached' });
+  await dp.screenshot({ path: 'screenshots/doctor-proof-check.png', fullPage: true });
+  await card(dp).getByRole('button', { name: /Payment received/ }).click();
+  await card(dp).waitFor({ state: 'detached' });
+  await until(async () => (await getDoc(doc(admin.db, 'bookings', bankBooking.id))).data().paymentStatus === 'verified', 'proof not accepted');
+  expect((await getDoc(doc(admin.db, 'bookings', bankBooking.id))).data().status === 'confirmed', 'status should stay confirmed');
+  await dp.getByRole('heading', { name: 'Payment proof' }).waitFor(); // the picture stays on the booking afterwards
+});
+await check('doctor updates their own account for online transfers', async () => {
+  await D('/profile');
+  await dp.getByRole('heading', { name: 'Timings, leave and account' }).waitFor();
+  await dp.getByLabel('Account number').fill('0300-1112223');
+  await dp.getByRole('button', { name: /Save account/ }).click();
+  await until(async () => (await getDoc(doc(admin.db, 'doctors', doctorUid))).data().payAccount?.accountNumber === '0300-1112223', 'account not saved');
+});
+await check('doctor checks the screenshot of a transfer to their own account and accepts it', async () => {
+  await D(`/bookings/${toDoctorBooking.id}`);
+  const card = dp.getByRole('region', { name: 'Check the payment proof' });
+  await card.getByText('straight into Dr Ayesha Khan’s own account').waitFor();
+  await until(() => card.locator('img').evaluate((img) => img.complete && img.naturalWidth > 0), 'doctor cannot see the picture');
+  await card.getByRole('button', { name: /Payment received – confirm booking/ }).click();
+  await until(async () => {
+    const b = (await getDoc(doc(admin.db, 'bookings', toDoctorBooking.id))).data();
+    return b.paymentStatus === 'verified' && b.status === 'confirmed';
+  }, 'transfer not accepted');
+  await D('/wallet');
+  await dp.getByText('Straight to my account').waitFor();
 });
 await check('a doctor cannot use the admin panel', async () => {
   await dp.goto(SITE + '/secondhomeadmin', { waitUntil: 'load' });

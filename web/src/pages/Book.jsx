@@ -24,7 +24,6 @@ function Choices({ label, value, options, onChange, id }) {
   );
 }
 
-export { Choices };
 
 const niceTime = (hhmm) => {
   const [h, m] = hhmm.split(':').map(Number);
@@ -89,7 +88,16 @@ export default function Book() {
   const times = Object.keys(timeOwners).sort();
   const assigned = form.time ? timeOwners[form.time] : null;
 
-  const methods = [cfg.payAtClinic === true && 'clinic', cfg.bankTransfer === true && 'bank'].filter(Boolean);
+  // Ways to pay: switched on by the admin, not switched off for the chosen day, and (for a transfer to the
+  // doctor) the doctor has given their account details.
+  const payDoctor = assigned || (form.doctor !== 'any' ? offering.find((d) => d.id === form.doctor) : null);
+  const doctorAcct = payDoctor?.payAccount?.accountNumber ? payDoctor.payAccount : null;
+  const switchedOn = [cfg.bankTransfer === true && 'bank', cfg.payToDoctor === true && 'doctor', cfg.payAtClinic === true && 'clinic'].filter(Boolean);
+  const offToday = (m) => !!form.date && (cfg.payOff?.[m] || []).includes(form.date);
+  const methods = switchedOn.filter((m) => !offToday(m) && (m !== 'doctor' || doctorAcct));
+  const closedToday = switchedOn.filter(offToday);
+  const withProof = form.paymentMethod === 'bank' || form.paymentMethod === 'doctor';
+  const payName = (m) => t(m === 'bank' ? 'book.payBank' : m === 'doctor' ? 'book.payDoctor' : 'book.payClinic');
   const fee = live.services[form.service]?.fee;
 
   // Keep choices valid as data loads or changes.
@@ -103,7 +111,7 @@ export default function Book() {
     if (!canOnline && form.mode === 'online') setForm((f) => ({ ...f, mode: 'clinic' }));
   }, [canOnline, form.mode]);
   useEffect(() => {
-    if (methods.length && !methods.includes(form.paymentMethod)) setForm((f) => ({ ...f, paymentMethod: methods[0] }));
+    if (methods.length && !methods.includes(form.paymentMethod)) setForm((f) => ({ ...f, paymentMethod: methods.includes('clinic') ? 'clinic' : methods[0] }));
   }, [methods.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (form.date && !days.some((d) => ymd(d) === form.date)) setForm((f) => ({ ...f, date: '', time: '' }));
@@ -150,8 +158,9 @@ export default function Book() {
     if (!form.childAge.trim()) e.childAge = t('common.required');
     if (!form.parentName.trim()) e.parentName = t('common.required');
     if (!isValidPkPhone(form.phone)) e.phone = t('common.phoneInvalid');
-    if (!form.paymentMethod) e.paymentMethod = t('common.choose');
-    if (form.paymentMethod === 'bank') {
+    if (form.date && !methods.length) e.paymentMethod = t('book.noPayDay');
+    else if (!methods.includes(form.paymentMethod)) e.paymentMethod = t('common.choose');
+    if (withProof) {
       if (!file) e.proof = t('book.proofNeeded');
       else if (!okFileType(file) || file.size > MAX_FILE) e.proof = t('book.proofHint');
     }
@@ -170,7 +179,7 @@ export default function Book() {
     try {
       const saved = await submitBooking(
         { ...form, doctor: assigned, fee: typeof fee === 'number' ? fee : 0, reference: makeRef(), language: lang },
-        form.paymentMethod === 'bank' ? file : null,
+        withProof ? file : null,
       );
       setDone(saved);
       setStatus('done');
@@ -203,7 +212,7 @@ export default function Book() {
       `Date: ${done.date} at ${done.time}`,
       `Child: ${done.childName} (${done.childAge})`,
       `Parent: ${done.parentName}, ${done.phone}`,
-      `Payment: ${done.paymentMethod === 'bank' ? 'Bank transfer (proof uploaded)' : 'At the clinic'}`,
+      `Payment: ${done.paymentMethod === 'bank' ? 'Online to the clinic (proof uploaded)' : done.paymentMethod === 'doctor' ? `Online to ${done.doctorName} (proof uploaded)` : 'At the clinic'}`,
     ].join('\n');
     const rows = [
       [t('book.service'), L(selected?.name)],
@@ -220,7 +229,7 @@ export default function Book() {
           <strong className="rounded-lg bg-sun-soft px-2.5 py-0.5 font-[Nunito]" dir="ltr">{done.reference}</strong>
         </p>
         <p className="m-0 font-bold">
-          {done.paymentMethod === 'bank' ? t('book.successBank') : typeof fee === 'number' && fee > 0 ? t('book.successClinic', { fee: feeText }) : ''}
+          {done.paymentMethod === 'bank' || done.paymentMethod === 'doctor' ? t('book.successBank') : typeof fee === 'number' && fee > 0 ? t('book.successClinic', { fee: feeText }) : ''}
         </p>
         <dl className="my-7 grid gap-x-5 gap-y-0.5 rounded-[22px] bg-cream px-6 py-5 text-start sm:grid-cols-[auto_1fr] sm:gap-y-2.5">
           {rows.map(([k, v]) => (
@@ -329,7 +338,7 @@ export default function Book() {
                     {days.map((d) => {
                       const v = ymd(d);
                       return (
-                        <button key={v} type="button" role="radio" aria-checked={form.date === v} className="choice shrink-0 px-3.5! py-2! text-center leading-tight" onClick={() => set('date', v)}>
+                        <button key={v} type="button" role="radio" data-date={v} aria-checked={form.date === v} className="choice shrink-0 px-3.5! py-2! text-center leading-tight" onClick={() => set('date', v)}>
                           <span className="block text-xs font-bold opacity-75">{d.toLocaleDateString(locale, { weekday: 'short' })}</span>
                           <span className="block font-[Nunito] text-lg font-extrabold">{d.getDate()}</span>
                           <span className="block text-xs">{d.toLocaleDateString(locale, { month: 'short' })}</span>
@@ -400,7 +409,7 @@ export default function Book() {
                 <strong className="font-brand text-2xl text-teal-deep">{form.service ? feeText : '—'}</strong>
               </p>
               <span className="field-label">{t('book.payHow')}</span>
-              <div className="mb-4 grid gap-3 sm:grid-cols-2" role="radiogroup" id="paymentMethod" tabIndex={-1}>
+              <div className="mb-4 grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(190px,1fr))]" role="radiogroup" id="paymentMethod" tabIndex={-1}>
                 {methods.map((m) => (
                   <button
                     key={m}
@@ -410,24 +419,36 @@ export default function Book() {
                     onClick={() => set('paymentMethod', m)}
                     className={`cursor-pointer rounded-2xl border-2 p-4 text-start transition-colors ${form.paymentMethod === m ? 'border-teal bg-teal-soft' : 'border-line bg-white hover:border-teal'}`}
                   >
-                    <strong className="block">{m === 'bank' ? `🏦 ${t('book.payBank')}` : `🏡 ${t('book.payClinic')}`}</strong>
-                    <span className="text-sm text-muted">{m === 'bank' ? t('book.payBankText') : t('book.payClinicText')}</span>
+                    <strong className="block">{{ bank: '🏦', doctor: '🩺', clinic: '🏡' }[m]} {payName(m)}</strong>
+                    <span className="text-sm text-muted">
+                      {m === 'bank' ? t('book.payBankText') : m === 'doctor' ? t('book.payDoctorText', { name: payDoctor?.name || '' }) : t('book.payClinicText')}
+                    </span>
                   </button>
                 ))}
               </div>
+              {closedToday.length > 0 && (
+                <p className="mb-4 rounded-2xl bg-sun-soft px-4 py-2.5 text-sm font-bold">
+                  {t('book.payOffDay', { list: closedToday.map(payName).join(lang === 'ur' ? '، ' : ', ') })}
+                </p>
+              )}
               {errors.paymentMethod && <FieldError>{errors.paymentMethod}</FieldError>}
 
-              {form.paymentMethod === 'bank' && (
+              {withProof && methods.includes(form.paymentMethod) && (
                 <>
                   <div className="mb-4 rounded-2xl border-2 border-dashed border-teal bg-white p-4">
-                    <strong className="mb-2 block">{t('book.bankTitle')}</strong>
+                    <strong className="mb-2 block">
+                      {form.paymentMethod === 'doctor' ? t('book.doctorAcctTitle', { name: payDoctor?.name || '' }) : t('book.bankTitle')}
+                    </strong>
                     <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[0.95rem]">
-                      {[
-                        ['bankName', cfg.bank?.bankName],
-                        ['accountTitle', cfg.bank?.accountTitle],
-                        ['accountNumber', cfg.bank?.accountNumber],
-                        ['iban', cfg.bank?.iban],
-                      ]
+                      {(() => {
+                        const a = form.paymentMethod === 'doctor' ? doctorAcct || {} : cfg.bank || {};
+                        return [
+                          ['bankName', a.bankName],
+                          ['accountTitle', a.accountTitle],
+                          ['accountNumber', a.accountNumber],
+                          ['iban', a.iban],
+                        ];
+                      })()
                         .filter(([, v]) => v)
                         .map(([k, v]) => (
                           <div key={k} className="contents">
@@ -436,7 +457,7 @@ export default function Book() {
                           </div>
                         ))}
                     </dl>
-                    {L(cfg.bank?.note) && <p className="mt-2 mb-0 text-sm text-muted">{L(cfg.bank.note)}</p>}
+                    {form.paymentMethod === 'bank' && L(cfg.bank?.note) && <p className="mt-2 mb-0 text-sm text-muted">{L(cfg.bank.note)}</p>}
                   </div>
                   <Field id="proof" label={t('book.proof')} error={errors.proof} hint={t('book.proofHint')}>
                     <input

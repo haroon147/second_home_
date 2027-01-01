@@ -70,7 +70,14 @@ service cloud.firestore {
       allow read: if true;
       allow create, delete: if isAdmin();
       allow update: if isAdmin()
-        || (isDoctor() && request.auth.uid == doctorId && changed().hasOnly(['offDates', 'updatedAt']));
+        || (isDoctor() && request.auth.uid == doctorId && changed().hasOnly(['offDates', 'payAccount', 'updatedAt'])
+            && validPayAccount(request.resource.data.get('payAccount', {})));
+    }
+    // A doctor's own account for "online transfer to the doctor" (shown to parents, so nothing secret).
+    function validPayAccount(a) {
+      return a.keys().hasOnly(['bankName', 'accountTitle', 'accountNumber', 'iban'])
+        && optText(a.get('bankName', ''), 80) && optText(a.get('accountTitle', ''), 100)
+        && optText(a.get('accountNumber', ''), 40) && optText(a.get('iban', ''), 40);
     }
 
     // Services with their current fee (admin-controlled).
@@ -123,6 +130,11 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // The admin can switch a way to pay off on chosen days (e.g. no paying at the clinic on busy days).
+    function payOpen(clinic, method, date) {
+      return !(date in clinic.get('payOff', {}).get(method, []));
+    }
+
     function validBooking(b, id) {
       let svc = get(db('services/' + b['service'])).data;
       let doc = get(db('doctors/' + b.doctorId)).data;
@@ -139,11 +151,19 @@ service cloud.firestore {
         && b.get('confirmVia', 'whatsapp') in ['whatsapp', 'sms']
         && b.source in ['web', 'app']
         && b.status == 'pending'
-        && ((b.paymentMethod == 'bank' && clinic.bankTransfer == true && b.paymentStatus == 'submitted'
-              && b.paymentProofPath == 'uploads/pay_' + id
-              && exists(db('uploads/pay_' + id)))
-            || (b.paymentMethod == 'clinic' && clinic.payAtClinic == true && b.paymentStatus == 'unpaid'
-              && b.paymentProofPath == ''))
+        // Three ways to pay, each switched on by the admin and open on the booking's date:
+        //   bank   – online payment to the clinic's account, with a screenshot
+        //   doctor – online transfer to the doctor's own account, with a screenshot
+        //   clinic – pay at the clinic on the day
+        && payOpen(clinic, b.paymentMethod, b.date)
+        && (((b.paymentMethod == 'bank' && clinic.get('bankTransfer', false) == true)
+              || (b.paymentMethod == 'doctor' && clinic.get('payToDoctor', false) == true
+                  && doc.get('payAccount', {}).get('accountNumber', '') != ''))
+            && b.paymentStatus == 'submitted'
+            && b.paymentProofPath == 'uploads/pay_' + id
+            && exists(db('uploads/pay_' + id))
+          || (b.paymentMethod == 'clinic' && clinic.get('payAtClinic', false) == true
+              && b.paymentStatus == 'unpaid' && b.paymentProofPath == ''))
         // The booking must claim its time slot in the same write, and the slot must have been free.
         && b.time in getAfter(slotPath).data.taken
         && getAfter(slotPath).data.lastBookingId == id

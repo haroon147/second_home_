@@ -6,13 +6,14 @@ import { ArrowIcon, CheckIcon, WhatsAppIcon } from './Icons';
 const star = 'M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z';
 
 /** Floating background shapes used behind heroes. */
-export function Blobs({ onTint = false }) {
+function Blobs({ onTint = false }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
       <span className={`absolute -top-28 -start-20 size-[340px] animate-float rounded-full opacity-70 ${onTint ? 'bg-white/55' : 'bg-sun-soft'}`} />
       <span className={`absolute -bottom-28 end-[8%] size-[260px] animate-float rounded-full opacity-70 [animation-delay:-5s] ${onTint ? 'bg-white/40' : 'bg-(--tint,var(--color-teal-soft))'}`} />
       <span className="absolute top-[30%] -end-8 size-[120px] animate-float rounded-full bg-coral-soft opacity-70 [animation-delay:-9s]" />
-      <svg className="absolute bottom-[18%] start-[6%] w-[110px] fill-none stroke-coral stroke-4 opacity-60 [stroke-linecap:round]" viewBox="0 0 120 30">
+      {/* kept clear of the text: bottom, on the empty right-hand side */}
+      <svg className="absolute bottom-5 end-[30%] w-[110px] fill-none stroke-coral stroke-4 opacity-60 [stroke-linecap:round] max-md:hidden" viewBox="0 0 120 30">
         <path d="M2 15c10-12 20-12 30 0s20 12 30 0 20-12 30 0 20 12 26 4" />
       </svg>
       <svg className="absolute top-[22%] start-[46%] w-[22px] animate-twinkle fill-sun" viewBox="0 0 24 24"><path d={star} /></svg>

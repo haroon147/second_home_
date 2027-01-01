@@ -197,6 +197,8 @@ class DoctorProfile extends StatelessWidget {
               ),
               const Padding(padding: EdgeInsets.all(6), child: Text('Timings are set by the clinic admin.', style: TextStyle(color: C.muted, fontSize: 13))),
               OffDatesEditor(doctor: d),
+              const SizedBox(height: 8),
+              PayAccountEditor(key: ValueKey('pay-${d.id}'), doctor: d, self: true),
             ],
             const SizedBox(height: 24),
             OutlinedButton.icon(
@@ -223,31 +225,98 @@ class OffDatesEditor extends StatelessWidget {
   const OffDatesEditor({super.key, required this.doctor});
   final Doctor doctor;
   @override
+  Widget build(BuildContext context) => DatesEditor(
+        title: 'Leave days',
+        pickHelp: 'Days you will be away',
+        empty: 'No leave planned.',
+        note: 'Bookings already made on a leave day are not cancelled automatically – check Upcoming.',
+        dates: doctor.offDates,
+        onSave: (list, added) => attempt(context, () => Repo.setOffDates(doctor.id, list), done: added ? 'Leave saved. Parents cannot book those days.' : null),
+      );
+}
+
+/// Upcoming dates as removable chips, with a date-range picker to add more. Saved straight away.
+class DatesEditor extends StatelessWidget {
+  const DatesEditor({super.key, required this.title, required this.pickHelp, required this.empty, required this.dates, required this.onSave, this.note});
+  final String title, pickHelp, empty;
+  final String? note;
+  final List<String> dates;
+  final Future<void> Function(List<String> list, bool added) onSave;
+  @override
   Widget build(BuildContext context) {
-    final upcoming = doctor.offDates.where((d) => d.compareTo(todayYmd()) >= 0).toList();
+    final upcoming = dates.where((d) => d.compareTo(todayYmd()) >= 0).toList()..sort();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Section('Leave days', trailing: TextButton.icon(
+      Section(title, trailing: TextButton.icon(
         icon: const Icon(Icons.add),
         label: const Text('Add'),
         onPressed: () async {
           final now = DateTime.now();
-          final range = await showDateRangePicker(context: context, firstDate: now, lastDate: now.add(const Duration(days: 365)), helpText: 'Days you will be away');
+          final range = await showDateRangePicker(context: context, firstDate: now, lastDate: now.add(const Duration(days: 365)), helpText: pickHelp);
           if (range == null || !context.mounted) return;
           final days = [for (var d = range.start; !d.isAfter(range.end); d = d.add(const Duration(days: 1))) ymd(d)];
-          await attempt(context, () => Repo.setOffDates(doctor.id, [...upcoming, ...days]), done: 'Leave saved. Parents cannot book those days.');
+          await onSave([...upcoming, ...days], true);
         },
       )),
       if (upcoming.isEmpty)
-        const Card(child: ListTile(title: Text('No leave planned.')))
+        Card(child: ListTile(title: Text(empty)))
       else
         Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final d in upcoming)
-            InputChip(label: Text(niceDate(d)), onDeleted: () => attempt(context, () => Repo.setOffDates(doctor.id, upcoming.where((x) => x != d).toList()))),
+          for (final d in upcoming) InputChip(label: Text(niceDate(d)), onDeleted: () => onSave(upcoming.where((x) => x != d).toList(), false)),
         ]),
-      const Padding(
-        padding: EdgeInsets.all(6),
-        child: Text('Bookings already made on a leave day are not cancelled automatically – check Upcoming.', style: TextStyle(color: C.muted, fontSize: 13)),
-      ),
+      if (note != null) Padding(padding: const EdgeInsets.all(6), child: Text(note!, style: const TextStyle(color: C.muted, fontSize: 13))),
     ]);
   }
+}
+
+/// The doctor's own account for "online transfer to the doctor" – shown to parents who choose it.
+class PayAccountEditor extends StatefulWidget {
+  const PayAccountEditor({super.key, required this.doctor, this.self = false});
+  final Doctor doctor;
+  final bool self;
+  @override
+  State<PayAccountEditor> createState() => _PayAccountEditorState();
+}
+
+class _PayAccountEditorState extends State<PayAccountEditor> {
+  late final c = {for (final e in widget.doctor.payAccount.entries) e.key: TextEditingController(text: e.value)};
+
+  @override
+  void dispose() {
+    for (final x in c.values) {
+      x.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> save() async {
+    final a = {for (final e in c.entries) e.key: e.value.text.trim()};
+    if (a['accountNumber']!.isNotEmpty && (a['bankName']!.isEmpty || a['accountTitle']!.isEmpty)) {
+      return toast(context, 'Fill in the bank or wallet name and the account title too.', error: true);
+    }
+    await attempt(context, () => Repo.setPayAccount(widget.doctor.id, a),
+        done: a['accountNumber']!.isEmpty ? 'Saved – transfers to this account are off' : 'Saved – parents can now pay this account');
+  }
+
+  Widget field(String key, String label, int max) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: TextField(controller: c[key], maxLength: max, decoration: InputDecoration(labelText: label, counterText: '')),
+      );
+
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Section(widget.self ? 'My account for online transfers' : 'Account for online transfers'),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+          child: Text(
+            'Parents who choose “Online transfer to the doctor” send the fee here and upload a screenshot, which '
+            '${widget.self ? 'you' : 'the doctor'} and the admin check. Leave the account number empty to turn this off.',
+            style: const TextStyle(color: C.muted, fontSize: 13),
+          ),
+        ),
+        field('bankName', 'Bank or wallet, e.g. Meezan Bank, JazzCash', 80),
+        field('accountTitle', 'Account title', 100),
+        field('accountNumber', 'Account number', 40),
+        field('iban', 'IBAN (optional)', 40),
+        BusyButton(label: 'Save account', icon: Icons.save_outlined, onPressed: save),
+      ]);
 }

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart' show IconData, Icons;
 
 /// Days as stored in doctors/{id}.schedule (same keys the website reads).
 const weekdays = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -94,6 +95,17 @@ class Service {
   static Service of(DocumentSnapshot<Map<String, dynamic>> d) => Service(d.id, d.data() ?? {});
 }
 
+/// The three ways a parent can pay (booking.paymentMethod): label and icon.
+const payMethods = <String, (String, IconData)>{
+  'bank': ('Online to the clinic', Icons.account_balance_outlined),
+  'doctor': ('Online to the doctor', Icons.medical_services_outlined),
+  'clinic': ('At the clinic', Icons.storefront_outlined),
+};
+String payLabel(String method) => (payMethods[method] ?? payMethods['clinic']!).$1;
+
+/// Online payments (to the clinic or to the doctor) come with a screenshot that staff check.
+bool hasProof(String method) => method == 'bank' || method == 'doctor';
+
 class Doctor {
   Doctor(this.id, this.data);
   final String id;
@@ -105,6 +117,14 @@ class Doctor {
   bool get active => data['active'] == true;
   List<String> get services => List<String>.from(data['services'] ?? const []);
   List<String> get offDates => List<String>.from(data['offDates'] ?? const [])..sort();
+
+  /// Their own account for "online transfer to the doctor" (bankName, accountTitle, accountNumber, iban).
+  Map<String, String> get payAccount {
+    final a = data['payAccount'];
+    return {for (final k in ['bankName', 'accountTitle', 'accountNumber', 'iban']) k: a is Map ? '${a[k] ?? ''}' : ''};
+  }
+
+  bool get hasPayAccount => payAccount['accountNumber']!.isNotEmpty;
   int get slotMinutes => (data['slotMinutes'] as num?)?.toInt() ?? 60;
   int get order => (data['order'] as num?)?.toInt() ?? 99;
   Map<String, Span> get schedule {

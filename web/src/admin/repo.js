@@ -54,7 +54,7 @@ export function normalPhone(v) {
   const d = String(v || '').replace(/[^\d]/g, '');
   return d.startsWith('92') && d.length === 12 ? '0' + d.slice(2) : d;
 }
-export function phoneVariants(v) {
+function phoneVariants(v) {
   const local = normalPhone(v);
   if (!local.startsWith('0')) return [v];
   const rest = local.slice(1);
@@ -66,6 +66,15 @@ export const STATUS_LABELS = {
   pending: 'Waiting for confirmation', confirmed: 'Confirmed', completed: 'Completed',
   no_show: 'No-show', cancelled: 'Cancelled', rejected: 'Rejected',
 };
+/** The three ways a parent can pay (booking.paymentMethod). */
+export const PAY_METHODS = {
+  bank: { label: 'Online to the clinic', long: 'Online payment to the clinic', icon: '🏦' },
+  doctor: { label: 'Online to the doctor', long: 'Online transfer to the doctor', icon: '🩺' },
+  clinic: { label: 'At the clinic', long: 'Pay at the clinic', icon: '🏠' },
+};
+export const payLabel = (m) => (PAY_METHODS[m] || PAY_METHODS.clinic).label;
+/** Online payments come with a screenshot that staff check. */
+export const hasProof = (b) => b.paymentMethod === 'bank' || b.paymentMethod === 'doctor';
 export const PAYMENT_LABELS = { unpaid: 'Pay at clinic', submitted: 'Proof to check', verified: 'Paid', rejected: 'Proof rejected' };
 export const REASONS = {
   reason1: 'Limited household income', reason2: 'More than one child needs therapy',
@@ -171,7 +180,7 @@ export async function loadFile(path) {
 
 // ---------- money received (wallet) ----------
 // A paid fee counts on its appointment date (bookings store no separate "paid on" date). Weeks start on Monday.
-export function periods(now = new Date()) {
+function periods(now = new Date()) {
   const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const monday = new Date(day);
   monday.setDate(day.getDate() - ((day.getDay() + 6) % 7));
@@ -265,6 +274,13 @@ export async function setActive(id, active, isDoctor = true) {
   if (isDoctor) batch.set(doc(db, 'doctors', id), { active, updatedAt: serverTimestamp() }, { merge: true });
   await batch.commit();
 }
+
+/** The doctor's own account for "online transfer to the doctor". */
+export const setPayAccount = (id, a) =>
+  updateDoc(doc(db, 'doctors', id), {
+    payAccount: { bankName: a.bankName.trim(), accountTitle: a.accountTitle.trim(), accountNumber: a.accountNumber.trim(), iban: a.iban.trim() },
+    updatedAt: serverTimestamp(),
+  });
 
 export const setOffDates = (id, dates) =>
   updateDoc(doc(db, 'doctors', id), { offDates: [...new Set(dates)].sort(), updatedAt: serverTimestamp() });
@@ -362,7 +378,7 @@ export async function importContent() {
   const c = builtin.clinic;
   const clinicDefaults = {
     name: c.name, phoneDisplay: c.phoneDisplay, phoneHref: c.phoneHref, whatsapp: c.whatsapp, email: c.email, address: c.address,
-    mapQuery: c.mapQuery, hours: c.hours, payAtClinic: true, bankTransfer: false,
+    mapQuery: c.mapQuery, hours: c.hours, payAtClinic: true, bankTransfer: false, payToDoctor: false,
     bank: { bankName: '', accountTitle: '', accountNumber: '', iban: '', note: { en: '', ur: '' } }, bookingDaysAhead: 30,
   };
   const missingClinic = Object.fromEntries(Object.entries(clinicDefaults).filter(([k]) => !(k in haveClinic)));
@@ -372,6 +388,9 @@ export async function importContent() {
 }
 
 export const clinicExists = async () => (await getDoc(doc(db, 'config/clinic'))).exists();
+/** Days a way to pay is switched off (busy days), saved straight away. */
+export const setPayOff = (method, dates) =>
+  setDoc(doc(db, 'config/clinic'), { payOff: { [method]: [...new Set(dates)].sort() }, updatedAt: serverTimestamp() }, { merge: true });
 export const saveClinic = (data) => setDoc(doc(db, 'config/clinic'), { ...data, updatedAt: serverTimestamp() }, { merge: true });
 
 // ---------- concessions ----------

@@ -6,6 +6,7 @@ import '../data/repo.dart';
 import '../theme.dart';
 import '../ui.dart';
 import 'admin_content.dart';
+import 'doctor_home.dart' show DatesEditor;
 
 /// Services with their fees. Changing a fee affects new bookings only.
 class ServicesScreen extends StatefulWidget {
@@ -186,6 +187,8 @@ class _ClinicSettingsScreenState extends State<ClinicSettingsScreen> {
   final c = <String, TextEditingController>{};
   bool bankTransfer = false;
   bool payAtClinic = true;
+  bool payToDoctor = false;
+  late final clinicLive = Repo.clinicRef.snapshots().map((d) => d.data() ?? <String, dynamic>{});
   bool loaded = false;
   Object? error;
   List<Map<String, dynamic>> hours = [];
@@ -220,6 +223,7 @@ class _ClinicSettingsScreenState extends State<ClinicSettingsScreen> {
       setState(() {
         bankTransfer = x['bankTransfer'] == true;
         payAtClinic = x['payAtClinic'] != false;
+        payToDoctor = x['payToDoctor'] == true;
         loaded = true;
       });
     }, onError: (Object e) => setState(() => error = e));
@@ -227,7 +231,7 @@ class _ClinicSettingsScreenState extends State<ClinicSettingsScreen> {
 
   Future<void> save() async {
     if (!form.currentState!.validate()) return;
-    if (!bankTransfer && !payAtClinic) return toast(context, 'Keep at least one way to pay switched on, or parents cannot book.', error: true);
+    if (!bankTransfer && !payAtClinic && !payToDoctor) return toast(context, 'Keep at least one way to pay switched on, or parents cannot book.', error: true);
     final phone = f('phoneDisplay').text.trim();
     final digits = phone.replaceAll(RegExp(r'[^\d]'), '');
     final intl = digits.startsWith('0') ? '92${digits.substring(1)}' : digits;
@@ -248,6 +252,7 @@ class _ClinicSettingsScreenState extends State<ClinicSettingsScreen> {
           ],
           'bankTransfer': bankTransfer,
           'payAtClinic': payAtClinic,
+          'payToDoctor': payToDoctor,
           'bank': {
             'bankName': f('bankName').text.trim(),
             'accountTitle': f('accountTitle').text.trim(),
@@ -269,7 +274,7 @@ class _ClinicSettingsScreenState extends State<ClinicSettingsScreen> {
   Widget build(BuildContext context) {
     if (error != null) return Scaffold(appBar: AppBar(), body: ErrorText(error));
     if (!loaded) return Scaffold(appBar: AppBar(), body: const Loading());
-    String? needed(String? v) => bankTransfer && (v ?? '').trim().isEmpty ? 'Needed for bank transfer' : null;
+    String? needed(String? v) => bankTransfer && (v ?? '').trim().isEmpty ? 'Needed for online payment to the clinic' : null;
     return Scaffold(
       appBar: AppBar(title: const Text('Clinic and payments')),
       body: Form(
@@ -278,12 +283,40 @@ class _ClinicSettingsScreenState extends State<ClinicSettingsScreen> {
           const Section('How parents can pay'),
           Card(
             child: Column(children: [
+              SwitchListTile(
+                value: bankTransfer,
+                onChanged: (v) => setState(() => bankTransfer = v),
+                title: const Text('Online payment to the clinic'),
+                subtitle: const Text('Parent pays into the clinic’s account and uploads a screenshot. The admin and the doctor can check it.'),
+              ),
+              SwitchListTile(
+                value: payToDoctor,
+                onChanged: (v) => setState(() => payToDoctor = v),
+                title: const Text('Online transfer to the doctor'),
+                subtitle: const Text('Parent pays into the doctor’s own account and uploads a screenshot. Only doctors who added their account are offered.'),
+              ),
               SwitchListTile(value: payAtClinic, onChanged: (v) => setState(() => payAtClinic = v), title: const Text('Pay at the clinic'), subtitle: const Text('Cash or card on the day')),
-              SwitchListTile(value: bankTransfer, onChanged: (v) => setState(() => bankTransfer = v), title: const Text('Bank transfer'), subtitle: const Text('Parent uploads a screenshot or receipt when booking')),
             ]),
           ),
+          const Padding(
+            padding: EdgeInsets.all(6),
+            child: Text('Switches apply when you press Save. Busy days below are saved straight away.', style: TextStyle(color: C.muted, fontSize: 13)),
+          ),
+          Live<Map<String, dynamic>>(clinicLive, builder: (c, x) {
+            final off = (x['payOff'] as Map?) ?? const {};
+            return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (final m in payMethods.keys)
+                DatesEditor(
+                  title: 'Busy days – no “${payLabel(m).toLowerCase()}”',
+                  pickHelp: 'Days without ${payLabel(m).toLowerCase()}',
+                  empty: 'Open on every day.',
+                  dates: List<String>.from(off[m] ?? const []),
+                  onSave: (list, added) => attempt(context, () => Repo.setPayOff(m, list), done: 'Saved – parents see it straight away'),
+                ),
+            ]);
+          }),
           if (bankTransfer) ...[
-            const Section('Bank account (shown to parents)'),
+            const Section('Clinic account (shown to parents)'),
             field('bankName', 'Bank name, e.g. Meezan Bank', validator: needed),
             field('accountTitle', 'Account title', validator: needed),
             field('accountNumber', 'Account number', validator: needed),

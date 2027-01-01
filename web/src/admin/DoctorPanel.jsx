@@ -4,19 +4,19 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Shell from './Shell';
 import { niceDate, scheduleSummary, todayYmd, watchDoc, watchDoctorPast, watchDoctorUpcoming } from './repo';
 import { BookingList, BookingPage } from './Bookings';
-import { OffDatesEditor } from './Doctors';
+import { OffDatesEditor, PayAccountEditor } from './Doctors';
 import { PasswordCard } from './MyAccount';
 import Wallet from './Wallet';
 import { Card, CountBadge, Live, PageHead, useWatch } from './ui';
 
-export const DOCTOR_BASE = '/secondhomedoctor';
+const DOCTOR_BASE = '/secondhomedoctor';
 
 export default function DoctorPanel() {
   const base = DOCTOR_BASE;
   const nav = (me) => [
     [base, 'My bookings', '🗓️', <CountBadge key="r" subscribe={(ok, err) => watchDoctorUpcoming(me.id, (l) => ok(l.filter((b) => b.status === 'pending').length), err)} />],
     [`${base}/wallet`, 'My wallet', '💰'],
-    [`${base}/profile`, 'Timings and leave', '🕘'],
+    [`${base}/profile`, 'Timings, leave and account', '🕘'],
     [`${base}/me`, 'My password', '⚙️'],
   ];
   return (
@@ -96,7 +96,7 @@ function DoctorProfile({ me }) {
   const state = useWatch((ok, err) => watchDoc(`doctors/${me.id}`, ok, err), [me.id]);
   return (
     <>
-      <PageHead title="Timings and leave" />
+      <PageHead title="Timings, leave and account" />
       <Live state={state}>
         {(d) =>
           d ? (
@@ -108,6 +108,9 @@ function DoctorProfile({ me }) {
               <Card title="My leave days">
                 <p className="mt-0 text-sm text-muted">Parents cannot book you on these days.</p>
                 <OffDatesEditor doctor={d} />
+              </Card>
+              <Card title="My account for online transfers" className="lg:col-span-2">
+                <PayAccountEditor doctor={d} self />
               </Card>
             </div>
           ) : (

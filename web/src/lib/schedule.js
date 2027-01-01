@@ -17,9 +17,9 @@ const minutes = (hhmm) => {
 const hhmm = (mins) => `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`;
 
 /** JS getDay(): 0 = Sunday. */
-export const weekdayKey = (date) => WEEKDAYS[(date.getDay() + 6) % 7];
+const weekdayKey = (date) => WEEKDAYS[(date.getDay() + 6) % 7];
 
-export function slotsFor(doctor, date) {
+function slotsFor(doctor, date) {
   if (!doctor) return [];
   const key = ymd(date);
   if ((doctor.offDates || []).includes(key)) return [];

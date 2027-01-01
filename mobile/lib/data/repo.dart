@@ -211,6 +211,18 @@ class Repo {
     await batch.commit();
   }
 
+  /// The doctor's own account for "online transfer to the doctor".
+  static Future<void> setPayAccount(String doctorId, Map<String, String> a) => doctors.doc(doctorId).update({
+        'payAccount': {for (final k in ['bankName', 'accountTitle', 'accountNumber', 'iban']) k: (a[k] ?? '').trim()},
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+
+  /// Days one way to pay is switched off (busy days), saved straight away.
+  static Future<void> setPayOff(String method, List<String> dates) => clinicRef.set({
+        'payOff': {method: (dates.toSet().toList()..sort())},
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+
   static Future<void> setOffDates(String doctorId, List<String> dates) =>
       doctors.doc(doctorId).update({'offDates': (dates.toSet().toList()..sort()), 'updatedAt': FieldValue.serverTimestamp()});
 
@@ -299,7 +311,7 @@ class Repo {
     final clinicDefaults = <String, dynamic>{
       'name': c['name'], 'phoneDisplay': c['phoneDisplay'], 'phoneHref': c['phoneHref'], 'whatsapp': c['whatsapp'],
       'email': c['email'], 'address': c['address'], 'mapQuery': c['mapQuery'], 'hours': c['hours'],
-      'payAtClinic': true, 'bankTransfer': false,
+      'payAtClinic': true, 'bankTransfer': false, 'payToDoctor': false,
       'bank': {'bankName': '', 'accountTitle': '', 'accountNumber': '', 'iban': '', 'note': {'en': '', 'ur': ''}},
       'bookingDaysAhead': 30,
     };

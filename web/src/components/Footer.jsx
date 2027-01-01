@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { clinic, waLink } from '../data/clinic';
+import { isPlaceholder } from '../lib/text';
 import { Brand } from './Header';
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons';
 
@@ -13,8 +14,8 @@ export default function Footer() {
   const contact = [
     [PinIcon, <span key="a">{L(clinic.address)}</span>],
     [PhoneIcon, <a key="p" href={clinic.phoneHref} dir="ltr" className={link}>{clinic.phoneDisplay}</a>],
-    [MailIcon, <span key="m">{clinic.email}</span>],
-    [ClockIcon, <span key="h">{L(clinic.hours[0].days)}: {L(clinic.hours[0].time)}</span>],
+    !isPlaceholder(clinic.email) && [MailIcon, <span key="m">{clinic.email}</span>],
+    [ClockIcon, <span key="h">{L(clinic.hours[0].days)}: {isPlaceholder(L(clinic.hours[0].time)) ? t('common.callToConfirm') : L(clinic.hours[0].time)}</span>],
   ];
 
   return (
@@ -55,7 +56,7 @@ export default function Footer() {
         <div>
           <h4 className={heading}>{t('footer.reach')}</h4>
           <ul className={list}>
-            {contact.map(([Icon, content], i) => (
+            {contact.filter(Boolean).map(([Icon, content], i) => (
               <li key={i} className="flex items-start gap-2.5">
                 <Icon className="mt-1 w-[18px] shrink-0 text-sun" /> {content}
               </li>

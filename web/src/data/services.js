@@ -8,7 +8,7 @@ export const services = [
     icon: '🗣️',
     color: 'teal',
     online: true,
-    name: { en: 'Speech and language therapy', ur: 'اسپیچ اور لینگویج تھراپی' },
+    name: { en: 'Speech and Language Therapy', ur: 'اسپیچ اور لینگویج تھراپی' },
     short: {
       en: 'Helping children and adults find their words, their voice and their confidence.',
       ur: 'بچوں اور بڑوں کو الفاظ، آواز اور اعتماد ڈھونڈنے میں مدد۔',
@@ -55,7 +55,7 @@ export const services = [
     icon: '🧩',
     color: 'lavender',
     online: true,
-    name: { en: 'Developmental and psychological assessment', ur: 'نشوونما اور نفسیاتی جانچ' },
+    name: { en: 'Developmental and Psychological Assessment', ur: 'نشوونما اور نفسیاتی جانچ' },
     short: {
       en: 'Clear answers, a written report and a plan you can act on.',
       ur: 'واضح جوابات، تحریری رپورٹ اور عملی لائحہ عمل۔',
@@ -93,7 +93,7 @@ export const services = [
     icon: '🌱',
     color: 'green',
     online: false,
-    name: { en: 'ABA and behaviour therapy', ur: 'اے بی اے اور رویّہ جاتی تھراپی' },
+    name: { en: 'ABA and Behaviour Therapy', ur: 'اے بی اے اور رویّہ جاتی تھراپی' },
     short: {
       en: 'Building new skills and calmer days, one small step at a time.',
       ur: 'نئی مہارتیں اور پُرسکون دن — ایک ایک چھوٹے قدم کے ساتھ۔',
@@ -166,7 +166,7 @@ export const services = [
     icon: '👪',
     color: 'yellow',
     online: true,
-    name: { en: 'Parent and caregiver training', ur: 'والدین اور نگہداشت کرنے والوں کی تربیت' },
+    name: { en: 'Parent and Caregiver Training', ur: 'والدین اور نگہداشت کرنے والوں کی تربیت' },
     short: {
       en: 'You are your child’s first and best teacher. We help you feel confident.',
       ur: 'آپ اپنے بچے کے پہلے اور بہترین استاد ہیں۔ ہم آپ کا اعتماد بڑھاتے ہیں۔',
@@ -201,7 +201,7 @@ export const services = [
     icon: '🏫',
     color: 'sky',
     online: true,
-    name: { en: 'School support', ur: 'اسکول سپورٹ' },
+    name: { en: 'School Support', ur: 'اسکول سپورٹ' },
     short: {
       en: 'Workshops that help teachers support every learner.',
       ur: 'ورکشاپس جو اساتذہ کو ہر طالب علم کی مدد کے قابل بناتی ہیں۔',
@@ -236,7 +236,7 @@ export const services = [
     icon: '💻',
     color: 'teal',
     online: true,
-    name: { en: 'Online video consultation', ur: 'آن لائن ویڈیو مشاورت' },
+    name: { en: 'Online Video Consultation', ur: 'آن لائن ویڈیو مشاورت' },
     short: {
       en: 'Expert care from home, wherever you are.',
       ur: 'گھر بیٹھے ماہرانہ نگہداشت، آپ جہاں بھی ہوں۔',
@@ -271,7 +271,7 @@ export const services = [
     icon: '✋',
     color: 'coral',
     online: false,
-    name: { en: 'Occupational therapy', ur: 'آکیوپیشنل تھراپی' },
+    name: { en: 'Occupational Therapy', ur: 'آکیوپیشنل تھراپی' },
     short: {
       en: 'Growing the skills for play, learning and everyday independence.',
       ur: 'کھیل، تعلیم اور روزمرہ خود مختاری کی مہارتوں کی نشوونما۔',
@@ -306,7 +306,7 @@ export const services = [
     icon: '🧸',
     color: 'yellow',
     online: false,
-    name: { en: 'Day care for children', ur: 'بچوں کے لیے ڈے کیئر' },
+    name: { en: 'Day Care for Children', ur: 'بچوں کے لیے ڈے کیئر' },
     short: {
       en: 'A calm, caring and structured day in a place that understands your child.',
       ur: 'ایک پُرسکون، شفیق اور منظم دن — ایسی جگہ جو آپ کے بچے کو سمجھتی ہے۔',
@@ -341,7 +341,7 @@ export const services = [
     icon: '🩺',
     color: 'lavender',
     online: true,
-    name: { en: 'Physician consultation', ur: 'ڈاکٹر سے مشاورت' },
+    name: { en: 'Physician Consultation', ur: 'ڈاکٹر سے مشاورت' },
     short: {
       en: 'Medical review as part of your child’s complete care.',
       ur: 'بچے کی مکمل نگہداشت کے حصے کے طور پر طبی معائنہ۔',

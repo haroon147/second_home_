@@ -112,22 +112,70 @@ class _Body extends StatelessWidget {
     await attempt(context, () => Repo.updateBooking(b, status: status, paymentStatus: payment), done: done);
   }
 
+  /// A payment screenshot waiting to be checked (accepted or rejected from the proof card).
+  bool get checking => hasProof(b.paymentMethod) && b.paymentStatus == 'submitted' && b.status != 'cancelled' && b.status != 'rejected';
+
+  Future<void> _verify(BuildContext context) => b.status == 'pending'
+      ? _set(context, status: 'confirmed', payment: 'verified', done: 'Payment verified and booking confirmed')
+      : _set(context, payment: 'verified', done: 'Payment verified');
+
+  Future<void> _reject(BuildContext context) => b.status == 'pending'
+      ? _set(context, status: 'rejected', payment: 'rejected', ask: 'Reject this payment proof? The booking is declined and the time is freed.', done: 'Booking rejected and time freed')
+      : _set(context, payment: 'rejected', ask: 'Reject this payment proof?', done: 'Proof rejected');
+
+  Widget _proofCheck(BuildContext context) => Container(
+        margin: const EdgeInsets.only(bottom: 4),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: C.sunSoft, borderRadius: BorderRadius.circular(22), border: Border.all(color: C.sun, width: 2)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            const Expanded(child: Text('🧾 Check the payment proof', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: C.ink))),
+            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              const Text('Look for', style: TextStyle(color: C.muted, fontSize: 12, fontWeight: FontWeight.w700)),
+              Text(money(b.fee), style: const TextStyle(color: C.leafDeep, fontSize: 18, fontWeight: FontWeight.w800)),
+              Text('Ref ${b.reference}', style: const TextStyle(color: C.muted, fontSize: 12)),
+            ]),
+          ]),
+          const SizedBox(height: 6),
+          Text(
+              b.paymentMethod == 'doctor'
+                  ? 'The parent says they paid straight into ${b.doctorName}’s own account. Check the money arrived there before accepting it. Tap the picture to zoom.'
+                  : 'The parent says they paid into the clinic’s account. Check the amount and details before accepting it. Tap the picture to zoom.',
+              style: TextStyle(color: C.muted, fontSize: 13)),
+          const SizedBox(height: 10),
+          StoredFile(b.paymentProofPath),
+          const SizedBox(height: 6),
+          if (canEdit) ...[
+            BusyButton(
+              label: b.status == 'pending' ? 'Payment received – confirm booking' : 'Payment received',
+              icon: Icons.verified_outlined,
+              color: C.leafDeep,
+              onPressed: () => _verify(context),
+            ),
+            const SizedBox(height: 8),
+            BusyButton(label: 'Proof is wrong – reject', icon: Icons.block, outlined: true, color: C.coralDeep, onPressed: () => _reject(context)),
+          ] else
+            const Text('Only the admin or this booking’s doctor can accept or reject it.', style: TextStyle(color: C.muted, fontSize: 13)),
+        ]),
+      );
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final bank = b.paymentMethod == 'bank';
+    final online = hasProof(b.paymentMethod);
     return ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 40), children: [
       Text(b.childName, style: t.headlineSmall),
       const SizedBox(height: 6),
       Wrap(spacing: 6, runSpacing: 6, children: [StatusPill(b.status), PaymentPill(b.paymentStatus)]),
       const SizedBox(height: 14),
+      if (checking) ...[_proofCheck(context), const SizedBox(height: 10)],
       _Info(rows: [
         ('When', '${niceDate(b.date)} at ${niceTime(b.time)}'),
         ('Service', serviceName(b.service)),
         ('Doctor', b.doctorName),
         ('Where', b.mode == 'online' ? 'Online video session' : 'At the clinic'),
         ('Fee', money(b.fee)),
-        ('Payment', bank ? 'Bank transfer' : 'Pay at the clinic'),
+        ('Payment', payLabel(b.paymentMethod)),
         ('Reference', b.reference),
         if (b.createdAt != null) ('Booked', '${ymd(b.createdAt!)} ${two(b.createdAt!.hour)}:${two(b.createdAt!.minute)} (${b.data['source'] ?? 'web'})'),
       ]),
@@ -153,7 +201,7 @@ class _Body extends StatelessWidget {
         ),
       ]),
       _History(b),
-      if (bank) ...[const Section('Payment proof'), StoredFile(b.paymentProofPath)],
+      if (online && !checking) ...[const Section('Payment proof'), StoredFile(b.paymentProofPath)],
       const Section('Staff note'),
       Card(
         child: ListTile(
@@ -167,7 +215,7 @@ class _Body extends StatelessWidget {
                 },
         ),
       ),
-      if (canEdit) ...[const Section('Actions'), ..._actions(context)],
+      if (canEdit && (!checking || b.status != 'pending')) ...[const Section('Actions'), ..._actions(context)],
     ]);
   }
 
@@ -175,31 +223,28 @@ class _Body extends StatelessWidget {
     final out = <Widget>[];
     void add(String label, IconData icon, Future<void> Function() f, {bool outlined = false, Color? color}) =>
         out.add(Padding(padding: const EdgeInsets.only(bottom: 10), child: BusyButton(label: label, icon: icon, onPressed: f, outlined: outlined, color: color)));
-    final bank = b.paymentMethod == 'bank';
+    final online = hasProof(b.paymentMethod);
     final paid = b.paymentStatus == 'verified';
 
     switch (b.status) {
       case 'pending':
-        if (bank && b.paymentStatus == 'submitted') {
-          add('Payment received – confirm booking', Icons.verified_outlined, () => _set(context, status: 'confirmed', payment: 'verified', done: 'Payment verified and booking confirmed'), color: C.leafDeep);
-          add('Proof is wrong – reject', Icons.block, () => _set(context, status: 'rejected', payment: 'rejected', ask: 'Reject this payment proof?', done: 'Booking rejected and time freed'), outlined: true, color: C.coralDeep);
-        } else {
+        if (!checking) {
           add('Confirm booking', Icons.check_circle_outline, () => _set(context, status: 'confirmed', done: 'Booking confirmed'), color: C.tealDeep);
           add('Decline booking', Icons.block, () => _set(context, status: 'rejected', ask: 'Decline this booking?', done: 'Booking declined and time freed'), outlined: true, color: C.coralDeep);
         }
       case 'confirmed':
-        if (!paid) add('Fee received at clinic', Icons.payments_outlined, () => _set(context, payment: 'verified', done: 'Marked as paid'), color: C.leafDeep);
+        if (!paid && !checking) add('Fee received at clinic', Icons.payments_outlined, () => _set(context, payment: 'verified', done: 'Marked as paid'), color: C.leafDeep);
         add('Session done', Icons.task_alt, () => _set(context, status: 'completed', done: 'Marked as completed'), color: C.tealDeep);
         add('Did not come (no-show)', Icons.person_off_outlined, () => _set(context, status: 'no_show', ask: 'Mark as no-show?', done: 'Marked as no-show'), outlined: true);
         add('Cancel booking', Icons.event_busy_outlined, () => _set(context, status: 'cancelled', ask: 'Cancel this booking?', done: 'Cancelled and time freed'), outlined: true, color: C.coralDeep);
       case 'completed' || 'no_show':
-        if (!paid) add('Fee received', Icons.payments_outlined, () => _set(context, payment: 'verified', done: 'Marked as paid'), color: C.leafDeep);
+        if (!paid && !checking) add('Fee received', Icons.payments_outlined, () => _set(context, payment: 'verified', done: 'Marked as paid'), color: C.leafDeep);
         if (b.status == 'no_show') add('They came after all – completed', Icons.task_alt, () => _set(context, status: 'completed', done: 'Marked as completed'), outlined: true);
       default:
         out.add(const Text('This booking is closed.', style: TextStyle(color: C.muted)));
     }
     if (paid && b.status != 'cancelled' && b.status != 'rejected') {
-      out.add(TextButton(onPressed: () => _set(context, payment: bank ? 'submitted' : 'unpaid', ask: 'Undo “paid”?', done: 'Payment set back'), child: const Text('Undo “paid”')));
+      out.add(TextButton(onPressed: () => _set(context, payment: online ? 'submitted' : 'unpaid', ask: 'Undo “paid”?', done: 'Payment set back'), child: const Text('Undo “paid”')));
     }
     return out;
   }
@@ -303,8 +348,8 @@ class _StoredFileState extends State<StoredFile> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             if (!isPdf)
               GestureDetector(
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _ProofView(bytes))),
-                child: Image.memory(bytes, height: 260, fit: BoxFit.cover,
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _ProofView(bytes, name))),
+                child: Image.memory(bytes, height: 320, fit: BoxFit.contain,
                     errorBuilder: (c, e, st) => const Padding(padding: EdgeInsets.all(16), child: Text('Could not show the picture.'))),
               ),
             ListTile(
@@ -312,7 +357,7 @@ class _StoredFileState extends State<StoredFile> {
               title: Text(name),
               subtitle: Text('$kb KB'),
               trailing: const Icon(Icons.open_in_new),
-              onTap: () => isPdf ? openPdf(name, bytes) : Navigator.push(context, MaterialPageRoute(builder: (_) => _ProofView(bytes))),
+              onTap: () => isPdf ? openPdf(name, bytes) : Navigator.push(context, MaterialPageRoute(builder: (_) => _ProofView(bytes, name))),
             ),
           ]),
         );
@@ -322,12 +367,13 @@ class _StoredFileState extends State<StoredFile> {
 }
 
 class _ProofView extends StatelessWidget {
-  const _ProofView(this.bytes);
+  const _ProofView(this.bytes, this.name);
   final Uint8List bytes;
+  final String name;
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Colors.black,
-        appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white, title: const Text('File')),
+        appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white, title: Text(name, overflow: TextOverflow.ellipsis)),
         body: InteractiveViewer(maxScale: 6, child: Center(child: Image.memory(bytes))),
       );
 }

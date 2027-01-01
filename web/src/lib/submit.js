@@ -27,8 +27,10 @@ export async function submitBooking(data, proofFile) {
   const bookingRef = doc(collection(db, 'bookings'));
   const id = bookingRef.id;
 
+  // Online payment to the clinic ('bank') or to the doctor ('doctor') comes with a screenshot.
+  const withProof = data.paymentMethod === 'bank' || data.paymentMethod === 'doctor';
   let paymentProofPath = '';
-  if (data.paymentMethod === 'bank') paymentProofPath = await saveFile(f, `pay_${id}`, 'payment', proofFile);
+  if (withProof) paymentProofPath = await saveFile(f, `pay_${id}`, 'payment', proofFile);
 
   const record = {
     reference: data.reference,
@@ -49,7 +51,7 @@ export async function submitBooking(data, proofFile) {
     source: 'web',
     fee: data.fee,
     paymentMethod: data.paymentMethod,
-    paymentStatus: data.paymentMethod === 'bank' ? 'submitted' : 'unpaid',
+    paymentStatus: withProof ? 'submitted' : 'unpaid',
     paymentProofPath,
     status: 'pending',
     createdAt: serverTimestamp(),

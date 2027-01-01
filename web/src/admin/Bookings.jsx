@@ -1,9 +1,10 @@
 /** Booking lists and the booking page, shared by the admin and doctor panels (same actions as the app). */
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  PAYMENT_LABELS, en, history, loadFile, money, niceDate, niceTime, normalPhone, todayYmd, updateBooking, watchBooking,
-  watchBookings, watchServices, when,
+  PAYMENT_LABELS, en, hasProof, history, loadFile, money, niceDate, niceTime, normalPhone, todayYmd, updateBooking, watchBooking,
+  payLabel, watchBookings, watchServices, when,
 } from './repo';
 import { Btn, Card, Empty, ErrorBox, Live, Loading, PageHead, PaymentPill, Pill, StatusPill, useUi, useWatch } from './ui';
 
@@ -140,7 +141,7 @@ function BookingDetail({ b, me, base }) {
   const names = useServiceNames();
   const { attempt, confirm, askText } = useUi();
   const canEdit = me.role === 'admin' || b.doctorId === me.id;
-  const bank = b.paymentMethod === 'bank';
+  const online = hasProof(b); // paid online (to the clinic or to the doctor), with a screenshot
   const paid = b.paymentStatus === 'verified';
 
   const set = async (patch, ask, done) => {
@@ -150,25 +151,32 @@ function BookingDetail({ b, me, base }) {
 
   const actions = [];
   const add = (label, kind, fn) => actions.push(<Btn key={label} kind={kind} onClick={fn} className="w-full justify-start sm:w-auto">{label}</Btn>);
+  // A payment screenshot waiting to be checked is accepted or rejected from the proof card itself.
+  const checking = online && b.paymentStatus === 'submitted' && !['cancelled', 'rejected'].includes(b.status);
+  const verify = () =>
+    b.status === 'pending'
+      ? set({ status: 'confirmed', paymentStatus: 'verified' }, null, 'Payment verified and booking confirmed')
+      : set({ paymentStatus: 'verified' }, null, 'Payment verified');
+  const reject = () =>
+    b.status === 'pending'
+      ? set({ status: 'rejected', paymentStatus: 'rejected' }, 'Reject this payment proof? The booking is declined and the time is freed.', 'Booking rejected and time freed')
+      : set({ paymentStatus: 'rejected' }, 'Reject this payment proof?', 'Proof rejected');
   if (b.status === 'pending') {
-    if (bank && b.paymentStatus === 'submitted') {
-      add('✓ Payment received – confirm booking', 'good', () => set({ status: 'confirmed', paymentStatus: 'verified' }, null, 'Payment verified and booking confirmed'));
-      add('Proof is wrong – reject', 'outlineDanger', () => set({ status: 'rejected', paymentStatus: 'rejected' }, 'Reject this payment proof?', 'Booking rejected and time freed'));
-    } else {
+    if (!checking) {
       add('✓ Confirm booking', 'primary', () => set({ status: 'confirmed' }, null, 'Booking confirmed'));
       add('Decline booking', 'outlineDanger', () => set({ status: 'rejected' }, 'Decline this booking?', 'Booking declined and time freed'));
     }
   } else if (b.status === 'confirmed') {
-    if (!paid) add('💵 Fee received at clinic', 'good', () => set({ paymentStatus: 'verified' }, null, 'Marked as paid'));
+    if (!paid && !checking) add('💵 Fee received at clinic', 'good', () => set({ paymentStatus: 'verified' }, null, 'Marked as paid'));
     add('✓ Session done', 'primary', () => set({ status: 'completed' }, null, 'Marked as completed'));
     add('Did not come (no-show)', 'outline', () => set({ status: 'no_show' }, 'Mark as no-show?', 'Marked as no-show'));
     add('Cancel booking', 'outlineDanger', () => set({ status: 'cancelled' }, 'Cancel this booking?', 'Cancelled and time freed'));
   } else if (b.status === 'completed' || b.status === 'no_show') {
-    if (!paid) add('💵 Fee received', 'good', () => set({ paymentStatus: 'verified' }, null, 'Marked as paid'));
+    if (!paid && !checking) add('💵 Fee received', 'good', () => set({ paymentStatus: 'verified' }, null, 'Marked as paid'));
     if (b.status === 'no_show') add('They came after all – completed', 'outline', () => set({ status: 'completed' }, null, 'Marked as completed'));
   }
   if (paid && b.status !== 'cancelled' && b.status !== 'rejected') {
-    add('Undo “paid”', 'ghost', () => set({ paymentStatus: bank ? 'submitted' : 'unpaid' }, 'Undo “paid”?', 'Payment set back'));
+    add('Undo “paid”', 'ghost', () => set({ paymentStatus: online ? 'submitted' : 'unpaid' }, 'Undo “paid”?', 'Payment set back'));
   }
 
   return (
@@ -192,7 +200,7 @@ function BookingDetail({ b, me, base }) {
             <Row label="Child">{b.childName} · {b.childAge}</Row>
             <Row label="Parent">{b.parentName}{b.patientUid ? <Pill className="ms-2 bg-teal-soft text-teal-deep">has an account</Pill> : null}</Row>
             <Row label="Phone"><span dir="ltr">{b.phone}</span> · confirm by {b.confirmVia === 'sms' ? 'SMS' : 'WhatsApp'}</Row>
-            <Row label="Fee">{money(b.fee)} · {bank ? 'bank transfer' : 'pay at clinic'}</Row>
+            <Row label="Fee">{money(b.fee)} · {payLabel(b.paymentMethod).toLowerCase()}</Row>
             {b.notes && <Row label="Parent’s note"><span className="whitespace-pre-line">{b.notes}</span></Row>}
             <Row label="Booked">{when(b.createdAt)}{b.source ? ` · ${b.source}` : ''}</Row>
           </dl>
@@ -205,7 +213,9 @@ function BookingDetail({ b, me, base }) {
           </div>
         </Card>
 
-        {canEdit && (
+        {checking && <ProofCheck b={b} canEdit={canEdit} onVerify={verify} onReject={reject} />}
+
+        {canEdit && (actions.length > 0 || !checking) && (
           <Card title="Actions">
             {actions.length ? <div className="flex flex-wrap gap-2">{actions}</div> : <p className="m-0 text-muted">This booking is closed.</p>}
           </Card>
@@ -227,7 +237,7 @@ function BookingDetail({ b, me, base }) {
       </div>
 
       <div className="grid content-start gap-5">
-        {bank && (
+        {online && !checking && (
           <Card title="Payment proof">
             {b.paymentProofPath ? <StoredFile path={b.paymentProofPath} /> : <p className="m-0 text-muted">No proof was uploaded.</p>}
             <p className="mt-3 mb-0 text-sm text-muted">Status: {PAYMENT_LABELS[b.paymentStatus] || b.paymentStatus}</p>
@@ -282,9 +292,81 @@ function History({ b, base }) {
   );
 }
 
+/** A payment screenshot waiting for staff: the screenshot, what to look for, and the two answers. */
+function ProofCheck({ b, canEdit, onVerify, onReject }) {
+  return (
+    <section aria-label="Check the payment proof" className="rounded-3xl border-2 border-sun bg-sun-soft/60 p-5 shadow-soft sm:p-6">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="m-0 text-xl">🧾 Check the payment proof</h2>
+          <p className="m-0 mt-1 text-sm text-ink/80">
+            {b.paymentMethod === 'doctor'
+              ? <>The parent says they paid <strong>straight into {b.doctorName}’s own account</strong>. Check the money arrived there before accepting it.</>
+              : <>The parent says they paid <strong>into the clinic’s account</strong>. Check the amount and the details before accepting it.</>}
+          </p>
+        </div>
+        <div className="rounded-2xl bg-white px-4 py-2 text-end shadow-soft">
+          <small className="block font-bold text-muted">Look for</small>
+          <strong className="block text-lg text-leaf-deep">{money(b.fee)}</strong>
+          <small className="block text-muted">Ref {b.reference}</small>
+        </div>
+      </div>
+      {b.paymentProofPath ? <StoredFile path={b.paymentProofPath} /> : <p className="m-0 text-muted">No proof was uploaded.</p>}
+      {canEdit ? (
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Btn kind="good" onClick={onVerify} className="w-full justify-center sm:w-auto">
+            ✓ Payment received{b.status === 'pending' ? ' – confirm booking' : ''}
+          </Btn>
+          <Btn kind="outlineDanger" onClick={onReject} className="w-full justify-center sm:w-auto">Proof is wrong – reject</Btn>
+        </div>
+      ) : (
+        <p className="mt-3 mb-0 text-sm text-muted">Only the admin or this booking’s doctor can accept or reject it.</p>
+      )}
+    </section>
+  );
+}
+
+/** The picture at full size over the page; click it to zoom, Escape or ✕ to close. */
+function Viewer({ url, name, onClose }) {
+  const [zoom, setZoom] = useState(false);
+  useEffect(() => {
+    const key = (e) => e.key === 'Escape' && onClose();
+    const was = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', key);
+    return () => {
+      window.removeEventListener('keydown', key);
+      document.body.style.overflow = was;
+    };
+  }, [onClose]);
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label="Payment proof, full size" className="fixed inset-0 z-[100] flex flex-col" style={{ background: 'rgb(15 22 48 / 0.94)' }}>
+      <div className="flex items-center justify-between gap-3 px-4 py-3 text-white">
+        <strong className="truncate">{name || 'Payment proof'}</strong>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => setZoom((z) => !z)} className="btn btn-sm border-white/30 bg-white/10 text-white">
+            {zoom ? '− Fit to screen' : '+ Zoom in'}
+          </button>
+          <button type="button" onClick={onClose} aria-label="Close" className="btn btn-sm border-white/30 bg-white/10 text-white">✕ Close</button>
+        </div>
+      </div>
+      <div className={`min-h-0 flex-1 overflow-auto p-3 ${zoom ? '' : 'grid place-items-center'}`} onClick={(e) => e.target === e.currentTarget && onClose()}>
+        <img
+          src={url}
+          alt={name || 'Payment proof'}
+          onClick={() => setZoom((z) => !z)}
+          className={zoom ? 'h-auto w-[220%] max-w-none cursor-zoom-out' : 'size-full cursor-zoom-in object-contain'}
+        />
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 /** A file saved by the website (image or PDF), loaded from Firestore. */
 export function StoredFile({ path }) {
   const [state, setState] = useState({});
+  const [big, setBig] = useState(false);
   useEffect(() => {
     let alive = true;
     let url;
@@ -307,16 +389,21 @@ export function StoredFile({ path }) {
   return (
     <div>
       {isImage ? (
-        <a href={state.url} target="_blank" rel="noreferrer">
-          <img src={state.url} alt={state.meta.name || 'Uploaded file'} className="max-h-[420px] w-full rounded-2xl border border-line bg-cream object-contain" />
-        </a>
+        <button type="button" onClick={() => setBig(true)} className="block w-full cursor-zoom-in rounded-2xl border-0 bg-transparent p-0" title="Click to see it full size">
+          <img src={state.url} alt={state.meta.name || 'Uploaded file'} className="max-h-[460px] w-full rounded-2xl border border-line bg-white object-contain" />
+        </button>
       ) : (
         <p className="m-0 rounded-2xl bg-cream px-4 py-6 text-center">📄 {state.meta.name || 'Document'} ({Math.round((state.meta.size || 0) / 1024)} KB)</p>
       )}
       <div className="mt-2 flex gap-2">
-        <a className="btn btn-sm border-line bg-white text-ink" href={state.url} target="_blank" rel="noreferrer">Open</a>
+        {isImage ? (
+          <button type="button" className="btn btn-sm border-line bg-white text-ink" onClick={() => setBig(true)}>🔍 Full size</button>
+        ) : (
+          <a className="btn btn-sm border-line bg-white text-ink" href={state.url} target="_blank" rel="noreferrer">Open</a>
+        )}
         <a className="btn btn-sm border-line bg-white text-ink" href={state.url} download={state.meta.name || 'file'}>Download</a>
       </div>
+      {big && <Viewer url={state.url} name={state.meta.name} onClose={() => setBig(false)} />}
     </div>
   );
 }

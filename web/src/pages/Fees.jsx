@@ -5,9 +5,15 @@ import { packages, sessionFees } from '../data/fees';
 import { CheckList, PageHero } from '../components/Bits';
 import { ArrowIcon, LockIcon } from '../components/Icons';
 import { formatFee, useLive } from '../lib/live';
+import { isPlaceholder } from '../lib/text';
 
 export default function Fees() {
   const { t, L, lang } = useLang();
+  // "33000" → "Rs 33,000"; an unfilled "[price]" → "Price on request".
+  const packagePrice = (v) => {
+    const n = Number(String(v ?? '').replace(/[^\d.]/g, ''));
+    return isPlaceholder(String(v)) || !n ? t('common.askPrice') : formatFee(n, lang);
+  };
   usePageTitle(t('fees.title'));
   const { services: live } = useLive();
   // Live fee (set by the admin in the staff app) wins over the built-in placeholder.
@@ -41,7 +47,7 @@ export default function Fees() {
                 )}
                 <span className="text-[40px]" aria-hidden="true">{p.icon}</span>
                 <h3 className="h3">{L(p.name)}</h3>
-                <p className="mb-[18px] font-brand text-[1.8rem] font-semibold text-teal-deep">PKR {p.price}</p>
+                <p className="mb-[18px] font-brand text-[1.8rem] font-semibold text-teal-deep">{packagePrice(p.price)}</p>
                 <CheckList items={L(p.features)} className="mb-6 flex-1 content-start" />
                 <Link to="/book" className={`btn btn-block ${p.featured ? 'btn-primary' : 'btn-ghost'}`}>
                   {t('fees.choose')} <ArrowIcon />

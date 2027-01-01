@@ -11,6 +11,7 @@ import { services as serviceList } from '../data/services';
 import { articles as articleList, faqs as faqList } from '../data/resources';
 import { packages as packageList } from '../data/fees';
 import '../data/builtin'; // keeps a copy of the built-in content before it is replaced below
+import { isPlaceholder, tidyArticle, tidyDoctor, tidyFaq, tidyPackage, tidyService } from './text';
 
 const LiveContext = createContext({ ready: false, services: {}, doctors: [], config: null, user: null, profile: null, authReady: false });
 export const useLive = () => useContext(LiveContext);
@@ -20,12 +21,13 @@ export const ADMIN_EMAIL = 'admin@secondhome.com';
 export const isAdminUser = (user) => (user?.email || '').toLowerCase() === ADMIN_EMAIL;
 
 const load = () => import('./firebase-data');
+const docsOf = (q, tidy) => q.docs.map((d) => tidy({ id: d.id, ...d.data() }));
 
 /** Copies admin-edited contact details onto the static `clinic` object used across the site. */
 function applyClinic(cfg) {
   if (!cfg) return;
   for (const k of ['name', 'phoneDisplay', 'phoneHref', 'whatsapp', 'email', 'mapQuery']) {
-    if (typeof cfg[k] === 'string' && cfg[k].trim()) clinic[k] = cfg[k].trim();
+    if (typeof cfg[k] === 'string' && cfg[k].trim() && !isPlaceholder(cfg[k])) clinic[k] = cfg[k].trim();
   }
   if (cfg.address?.en) clinic.address = cfg.address;
   if (Array.isArray(cfg.hours) && cfg.hours.length) clinic.hours = cfg.hours;
@@ -90,24 +92,24 @@ export function LiveProvider({ children }) {
           });
         stop.push(
           onSnapshot(collection(db, 'services'), (q) => {
-            const docs = q.docs.map((d) => ({ id: d.id, ...d.data() }));
+            const docs = docsOf(q, tidyService);
             applyServices(docs);
             mark('services', { services: Object.fromEntries(docs.map((d) => [d.id, d])) });
           }, fail),
           onSnapshot(collection(db, 'articles'), (q) => {
-            applyArticles(q.docs.map((d) => ({ id: d.id, ...d.data() })));
+            applyArticles(docsOf(q, tidyArticle));
             mark('articles', { contentVersion: Date.now() });
           }, fail),
           onSnapshot(collection(db, 'faqs'), (q) => {
-            applyList(faqList, q.docs.map((d) => ({ id: d.id, ...d.data() })));
+            applyList(faqList, docsOf(q, tidyFaq));
             mark('faqs', { contentVersion: Date.now() });
           }, fail),
           onSnapshot(collection(db, 'packages'), (q) => {
-            applyList(packageList, q.docs.map((d) => ({ id: d.id, ...d.data() })));
+            applyList(packageList, docsOf(q, tidyPackage));
             mark('packages', { contentVersion: Date.now() });
           }, fail),
           onSnapshot(collection(db, 'doctors'), (q) => {
-            const list = q.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.name).localeCompare(b.name));
+            const list = docsOf(q, tidyDoctor).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.name).localeCompare(b.name));
             mark('doctors', { doctors: list });
           }, fail),
           onSnapshot(doc(db, 'config/clinic'), (d) => {
@@ -145,12 +147,6 @@ export function LiveProvider({ children }) {
 }
 
 /** Live fee for a service: a number, or null when not set/loaded. */
-export function useFee(slug) {
-  const { services } = useLive();
-  const fee = services[slug]?.fee;
-  return typeof fee === 'number' && fee > 0 ? fee : null;
-}
-
 export const formatFee = (n, lang = 'en') => `${lang === 'ur' ? 'روپے' : 'Rs'} ${Number(n).toLocaleString('en-PK')}`;
 
 /** Active doctors offering a service, as configured in the staff app. */

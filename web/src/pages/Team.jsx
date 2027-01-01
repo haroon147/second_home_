@@ -8,7 +8,7 @@ import { useLive } from '../lib/live';
 
 const dt = 'mt-2.5 text-xs font-extrabold uppercase tracking-[0.08em] text-coral-deep ur:text-sm ur:normal-case ur:tracking-normal';
 
-export function ServiceLinks({ slugs, vertical = false }) {
+function ServiceLinks({ slugs, vertical = false }) {
   const { L } = useLang();
   return (
     <ul className={`m-0 flex list-none gap-2 p-0 ${vertical ? 'flex-col' : 'flex-wrap'}`}>

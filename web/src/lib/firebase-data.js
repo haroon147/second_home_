@@ -5,7 +5,7 @@
  */
 import { app, useEmulators } from './firebase';
 import {
-  getFirestore, connectFirestoreEmulator, collection, doc, getDoc, getDocs, onSnapshot, query, where, orderBy, limit,
+  getFirestore, connectFirestoreEmulator, collection, doc, getDoc, onSnapshot, query, where,
   serverTimestamp, setDoc, writeBatch, arrayUnion,
 } from 'firebase/firestore';
 import {
@@ -22,6 +22,6 @@ if (useEmulators) {
 }
 
 export {
-  collection, doc, getDoc, getDocs, onSnapshot, query, where, orderBy, limit, serverTimestamp, setDoc, writeBatch, arrayUnion,
+  collection, doc, getDoc, onSnapshot, query, where, serverTimestamp, setDoc, writeBatch, arrayUnion,
   onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updateProfile,
 };

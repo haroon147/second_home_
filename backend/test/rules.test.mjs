@@ -21,7 +21,8 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(d, 'users/doc2'), { role: 'doctor', name: 'Dr Two', email: 'd2@x.pk', active: true });
   await setDoc(doc(d, 'users/gone'), { role: 'doctor', name: 'Old', email: 'o@x.pk', active: false });
   await setDoc(doc(d, 'doctors/doc1'), { name: 'Dr One', active: true, services: ['counselling'] });
-  await setDoc(doc(d, 'doctors/doc2'), { name: 'Dr Two', active: true, services: ['counselling'] });
+  await setDoc(doc(d, 'doctors/doc2'), { name: 'Dr Two', active: true, services: ['counselling'],
+    payAccount: { bankName: 'JazzCash', accountTitle: 'Dr Two', accountNumber: '03001112223', iban: '' } });
   await setDoc(doc(d, 'services/counselling'), { fee: 3000, active: true, online: true });
   await setDoc(doc(d, 'services/day-care'), { fee: 5000, active: true, online: false });
 });
@@ -94,6 +95,34 @@ await check('bank transfer pointing at a missing file is refused', () =>
 await check('guest can upload a payment proof', () => assertSucceeds(upload(guest, `pay_${BANK}`)));
 await check('bank transfer with proof works', () =>
   assertSucceeds(book(guest, BANK, { time: '14:00', paymentMethod: 'bank', paymentStatus: 'submitted', paymentProofPath: `uploads/pay_${BANK}` })));
+
+// Online transfer to the doctor's own account
+const TO_DOC = (id, over = {}) => ({ doctorId: 'doc2', doctorName: 'Dr Two', paymentMethod: 'doctor', paymentStatus: 'submitted', paymentProofPath: `uploads/pay_${id}`, ...over });
+await check('guest can upload proofs for transfers to a doctor', async () => {
+  for (const id of ['toDoctor0001', 'toDoctor0002', 'toDoctor0003']) await assertSucceeds(upload(guest, `pay_${id}`));
+});
+await check('transfer to the doctor is refused while the admin has it switched off', () =>
+  assertFails(book(guest, 'toDoctor0001', { time: '09:00', date: '2027-02-01', ...TO_DOC('toDoctor0001') })));
+await check('admin switches on transfer to the doctor', () => assertSucceeds(updateDoc(doc(admin, 'config/clinic'), { payToDoctor: true })));
+await check('transfer to a doctor with no account details is refused', () =>
+  assertFails(book(guest, 'toDoctor0002', { time: '09:00', date: '2027-02-01', ...TO_DOC('toDoctor0002', { doctorId: 'doc1', doctorName: 'Dr One' }) })));
+await check('transfer to the doctor needs its proof', () =>
+  assertFails(book(guest, 'noProof0001x', { time: '09:00', date: '2027-02-01', ...TO_DOC('noProof0001x') })));
+await check('transfer to the doctor with proof works', () =>
+  assertSucceeds(book(guest, 'toDoctor0001', { time: '09:00', date: '2027-02-01', ...TO_DOC('toDoctor0001') })));
+await check('a transfer to the doctor cannot pretend to be unpaid without proof', () =>
+  assertFails(book(guest, 'toDoctor0003', { time: '10:00', date: '2027-02-01', ...TO_DOC('toDoctor0003', { paymentStatus: 'unpaid', paymentProofPath: '' }) })));
+
+// Busy days: a way to pay switched off on chosen dates
+await check('admin switches paying at the clinic off on a busy day', () =>
+  assertSucceeds(updateDoc(doc(admin, 'config/clinic'), { payOff: { clinic: ['2027-02-02'] } })));
+await check('pay at the clinic is refused on that day', () => assertFails(book(guest, 'busy1', { time: '09:00', date: '2027-02-02' })));
+await check('pay at the clinic still works on other days', () => assertSucceeds(book(guest, 'busy2', { time: '09:00', date: '2027-02-03' })));
+await check('online payment still works on the busy day', async () => {
+  await assertSucceeds(upload(guest, 'pay_busyBank0001'));
+  await assertSucceeds(book(guest, 'busyBank0001', { time: '10:00', date: '2027-02-02', paymentMethod: 'bank', paymentStatus: 'submitted', paymentProofPath: 'uploads/pay_busyBank0001' }));
+});
+
 await check('unknown confirmation channel is refused', () => assertFails(book(guest, 'b14', { time: '15:00', confirmVia: 'fax' })));
 await check('status must start as pending', () => assertFails(book(guest, 'b10', { time: '15:00', status: 'confirmed' })));
 await check('guest cannot pretend to be a patient account', () => assertFails(book(guest, 'b11', { time: '15:00', patientUid: 'pat1' })));
@@ -115,6 +144,12 @@ await check('doctor cannot change the fee', () => assertFails(updateDoc(doc(doc1
 await check('doctor can free a slot when cancelling', () =>
   assertSucceeds(updateDoc(doc(doc1, 'slots/doc1_2027-01-05'), { taken: arrayRemove('11:00') })));
 await check('doctor can mark leave days on own profile', () => assertSucceeds(updateDoc(doc(doc1, 'doctors/doc1'), { offDates: ['2027-01-20'] })));
+await check('doctor can set their own account for transfers', () =>
+  assertSucceeds(updateDoc(doc(doc1, 'doctors/doc1'), { payAccount: { bankName: 'Meezan Bank', accountTitle: 'Dr One', accountNumber: '0101', iban: 'PK00' } })));
+await check('doctor cannot add other fields to the account', () =>
+  assertFails(updateDoc(doc(doc1, 'doctors/doc1'), { payAccount: { accountNumber: '1', verified: true } })));
+await check('doctor cannot set another doctor’s account', () =>
+  assertFails(updateDoc(doc(doc1, 'doctors/doc2'), { payAccount: { accountNumber: '999' } })));
 await check('doctor cannot change own services or name', () => assertFails(updateDoc(doc(doc1, 'doctors/doc1'), { name: 'Prof' })));
 await check('doctor cannot change fees', () => assertFails(updateDoc(doc(doc1, 'services/counselling'), { fee: 1, active: true })));
 await check('doctor cannot read concessions', () => assertFails(getDoc(doc(doc1, 'concessions/c1'))));

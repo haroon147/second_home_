@@ -8,7 +8,7 @@ export const articles = [
     icon: '🗣️',
     color: 'teal',
     readTime: 4,
-    title: { en: 'Early signs of speech delay', ur: 'بول چال میں تاخیر کی ابتدائی علامات' },
+    title: { en: 'Early Signs of Speech Delay', ur: 'بول چال میں تاخیر کی ابتدائی علامات' },
     excerpt: {
       en: 'Every child grows at their own pace, but some signs are worth a closer look. Here is what to watch for.',
       ur: 'ہر بچہ اپنی رفتار سے بڑھتا ہے، لیکن کچھ علامات پر توجہ دینا ضروری ہے۔ جانیے کن باتوں کا خیال رکھیں۔',
@@ -74,7 +74,7 @@ export const articles = [
     icon: '🌱',
     color: 'green',
     readTime: 4,
-    title: { en: 'What is ABA therapy?', ur: 'اے بی اے تھراپی کیا ہے؟' },
+    title: { en: 'What Is ABA Therapy?', ur: 'اے بی اے تھراپی کیا ہے؟' },
     excerpt: {
       en: 'A plain-language guide to Applied Behaviour Analysis — what it is, who it helps and what to expect.',
       ur: 'اپلائیڈ بیہیویئر اینالسس کی آسان وضاحت — یہ کیا ہے، کس کی مدد کرتی ہے اور کیا توقع رکھیں۔',
@@ -124,7 +124,7 @@ export const articles = [
     icon: '🎒',
     color: 'yellow',
     readTime: 3,
-    title: { en: 'How to prepare for your first visit', ur: 'پہلی ملاقات کی تیاری کیسے کریں' },
+    title: { en: 'How to Prepare for Your First Visit', ur: 'پہلی ملاقات کی تیاری کیسے کریں' },
     excerpt: {
       en: 'A few small things that help your child — and you — feel at ease on the first day.',
       ur: 'چند چھوٹی باتیں جو پہلے دن آپ کے بچے اور آپ کو پُرسکون رکھنے میں مدد دیتی ہیں۔',

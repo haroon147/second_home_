@@ -14,7 +14,7 @@ import { Concession, Concessions, DoctorAccounts, Parent, Parents } from './Peop
 import MyAccount from './MyAccount';
 import Wallet from './Wallet';
 
-export const ADMIN_BASE = '/secondhomeadmin';
+const ADMIN_BASE = '/secondhomeadmin';
 
 export default function AdminPanel() {
   return <AdminShell />;
@@ -52,7 +52,7 @@ function AdminShell() {
             <Route path="content" element={<Navigate to={`${base}/content/articles`} replace />} />
             <Route path="content/:kind" element={<ContentList base={base} />} />
             <Route path="content/:kind/:id" element={<ContentEditor base={base} />} />
-            <Route path="clinic" element={<Clinic />} />
+            <Route path="clinic" element={<Clinic base={base} />} />
             <Route path="parents" element={<Parents base={base} />} />
             <Route path="parents/:id" element={<Parent base={base} />} />
             <Route path="accounts" element={<DoctorAccounts base={base} />} />

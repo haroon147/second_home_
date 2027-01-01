@@ -5,7 +5,7 @@ import '../data/models.dart';
 import '../data/repo.dart';
 import '../theme.dart';
 import '../ui.dart';
-import 'doctor_home.dart' show OffDatesEditor;
+import 'doctor_home.dart' show OffDatesEditor, PayAccountEditor;
 
 class DoctorsAdmin extends StatefulWidget {
   const DoctorsAdmin({super.key});
@@ -199,8 +199,9 @@ class _DoctorEditorState extends State<DoctorEditor> {
           BusyButton(label: isNew ? 'Create doctor' : 'Save changes', icon: Icons.save_outlined, onPressed: save),
           if (!isNew) ...[
             Live<Doctor?>(liveDoctor!, builder: (c, live) => live == null ? const SizedBox.shrink() : OffDatesEditor(doctor: live)),
+            PayAccountEditor(doctor: d!),
             const Section('Account'),
-            _AccountActions(d!),
+            _AccountActions(d),
           ],
         ]),
       ),

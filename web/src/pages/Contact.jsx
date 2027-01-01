@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLang, usePageTitle } from '../i18n';
 import { clinic, mapsLink, waLink } from '../data/clinic';
+import { isPlaceholder } from '../lib/text';
 import { PageHero } from '../components/Bits';
 import Field from '../components/Field';
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '../components/Icons';
@@ -59,7 +60,7 @@ export default function Contact() {
                 {clinic.hours.map((h, i) => (
                   <li key={i} className="flex flex-wrap justify-between gap-x-[18px]">
                     <span>{L(h.days)}</span>
-                    <strong>{L(h.time)}</strong>
+                    <strong>{isPlaceholder(L(h.time)) ? t('common.callToConfirm') : L(h.time)}</strong>
                   </li>
                 ))}
               </ul>
@@ -67,9 +68,11 @@ export default function Contact() {
             <InfoCard icon={PhoneIcon} tint="teal" title={t('contact.phone')}>
               <p className="m-0"><a href={clinic.phoneHref} dir="ltr">{clinic.phoneDisplay}</a></p>
             </InfoCard>
-            <InfoCard icon={MailIcon} tint="lavender" title={t('contact.email')}>
-              <p className="m-0">{clinic.email}</p>
-            </InfoCard>
+            {!isPlaceholder(clinic.email) && (
+              <InfoCard icon={MailIcon} tint="lavender" title={t('contact.email')}>
+                <p className="m-0">{clinic.email}</p>
+              </InfoCard>
+            )}
           </div>
 
           <div className="grid gap-[22px]">

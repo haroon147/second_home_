@@ -4,6 +4,7 @@ import { useLang, usePageTitle } from '../i18n';
 import { services } from '../data/services';
 import { clinic, waLink } from '../data/clinic';
 import { submitConcession } from '../lib/submit';
+import { isPlaceholder } from '../lib/text';
 import { PageHero, SideCard } from '../components/Bits';
 import Field, { FieldError, Legend, SendFailed, isValidPkPhone } from '../components/Field';
 import Success from '../components/Success';
@@ -190,7 +191,7 @@ export default function Concession() {
           <aside className="max-lg:order-first">
             <SideCard tint="coral" title={t('concession.policyTitle')} className="lg:sticky lg:top-[100px]">
               <dl className="m-0 grid gap-3.5">
-                {policy.map(([k, v]) => (
+                {policy.filter(([, v]) => !isPlaceholder(v)).map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-sm font-extrabold">{t(`concession.${k}`)}</dt>
                     <dd className="m-0 mt-0.5 opacity-85">{v}</dd>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   WEEKDAYS, WEEKDAY_NAMES, createDoctor, doctorTotals, en, getUser, isPkPhone, minutesOf, money, niceDate, saveDoctor,
-  scheduleSummary, sendReset, setActive, setOffDates, todayYmd, watchDoc, watchDoctors, watchServices,
+  scheduleSummary, sendReset, setActive, setOffDates, setPayAccount, todayYmd, watchDoc, watchDoctors, watchServices,
 } from './repo';
 import { Btn, Card, Empty, Field, Input, Live, Loading, PageHead, Pill, Select, Textarea, Toggle, useLoad, useUi, useWatch } from './ui';
 
@@ -195,6 +195,7 @@ function DoctorEditor({ doctor, isNew, base }) {
         <div className="grid content-start gap-5">
           <Totals id={doctor.id} />
           <Card title="Leave days"><OffDatesEditor doctor={doctor} /></Card>
+          <Card title="Account for online transfers"><PayAccountEditor doctor={doctor} /></Card>
           <AccountActions doctor={doctor} />
         </div>
       )}
@@ -221,31 +222,74 @@ function Totals({ id }) {
 /** Days the doctor is away: parents cannot book those days. Used by the admin and by doctors themselves. */
 export function OffDatesEditor({ doctor }) {
   const { attempt } = useUi();
+  return (
+    <DateList
+      dates={doctor.offDates}
+      label="Leave day"
+      addLabel="Add leave day"
+      empty="No leave days coming up."
+      onSave={(list) => attempt(() => setOffDates(doctor.id, list), 'Saved – parents can no longer book those days')}
+      note="Bookings already made on a leave day stay as they are – cancel them from the booking if needed."
+    />
+  );
+}
+
+/** The doctor's own account for "online transfer to the doctor" – shown to parents who choose it. */
+export function PayAccountEditor({ doctor, self = false }) {
+  const { attempt, toast } = useUi();
+  const a = doctor.payAccount || {};
+  const [f, setF] = useState({ bankName: a.bankName || '', accountTitle: a.accountTitle || '', accountNumber: a.accountNumber || '', iban: a.iban || '' });
+  const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
+  const save = () => {
+    if (f.accountNumber.trim() && (!f.bankName.trim() || !f.accountTitle.trim())) {
+      return toast('Fill in the bank or wallet name and the account title too.', { error: true });
+    }
+    return attempt(() => setPayAccount(doctor.id, f), f.accountNumber.trim() ? 'Saved – parents can now pay this account' : 'Saved – transfers to this account are off');
+  };
+  const who = self ? 'you' : 'this doctor';
+  return (
+    <div>
+      <p className="mt-0 text-sm text-muted">
+        Parents who choose “Online transfer to the doctor” send the fee here and upload a screenshot, which {self ? 'you' : 'the doctor'} and the admin check.
+        Leave the account number empty to turn this off for {who}.
+      </p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="Bank or wallet" help="e.g. Meezan Bank, JazzCash"><Input maxLength={80} value={f.bankName} onChange={(e) => set('bankName', e.target.value)} /></Field>
+        <Field label="Account title"><Input maxLength={100} value={f.accountTitle} onChange={(e) => set('accountTitle', e.target.value)} /></Field>
+        <Field label="Account number"><Input maxLength={40} dir="ltr" value={f.accountNumber} onChange={(e) => set('accountNumber', e.target.value)} /></Field>
+        <Field label="IBAN (optional)"><Input maxLength={40} dir="ltr" value={f.iban} onChange={(e) => set('iban', e.target.value)} /></Field>
+      </div>
+      <Btn small className="mt-3" onClick={save}>💾 Save account</Btn>
+    </div>
+  );
+}
+
+/** Upcoming dates as removable chips, with a date picker to add one. onSave(list) saves straight away. */
+export function DateList({ dates, label, addLabel, empty, onSave, note }) {
   const [day, setDay] = useState('');
   const today = todayYmd();
-  const dates = useMemo(() => (doctor.offDates || []).filter((d) => d >= today).sort(), [doctor.offDates, today]);
-  const save = (list) => attempt(() => setOffDates(doctor.id, list), 'Saved – parents can no longer book those days');
+  const upcoming = useMemo(() => (dates || []).filter((d) => d >= today).sort(), [dates, today]);
   return (
     <div>
       <div className="mb-3 flex flex-wrap gap-2">
-        <input type="date" className="input w-auto py-2" min={today} value={day} onChange={(e) => setDay(e.target.value)} aria-label="Leave day" />
+        <input type="date" className="input w-auto py-2" min={today} value={day} onChange={(e) => setDay(e.target.value)} aria-label={label} />
         <Btn small disabled={!day} onClick={async () => {
-          if (await save([...dates, day])) setDay('');
-        }}>Add leave day</Btn>
+          if (await onSave([...upcoming, day])) setDay('');
+        }}>{addLabel}</Btn>
       </div>
-      {dates.length ? (
+      {upcoming.length ? (
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-          {dates.map((d) => (
+          {upcoming.map((d) => (
             <li key={d} className="flex items-center gap-1 rounded-full bg-coral-soft py-1 ps-3 pe-1 text-sm font-bold text-coral-deep">
               {niceDate(d)}
-              <button type="button" aria-label={`Remove ${niceDate(d)}`} className="grid size-6 cursor-pointer place-items-center rounded-full hover:bg-white" onClick={() => save(dates.filter((x) => x !== d))}>✕</button>
+              <button type="button" aria-label={`Remove ${niceDate(d)}`} className="grid size-6 cursor-pointer place-items-center rounded-full hover:bg-white" onClick={() => onSave(upcoming.filter((x) => x !== d))}>✕</button>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="m-0 text-sm text-muted">No leave days coming up.</p>
+        <p className="m-0 text-sm text-muted">{empty}</p>
       )}
-      <p className="mt-3 mb-0 text-xs text-muted">Bookings already made on a leave day stay as they are – cancel them from the booking if needed.</p>
+      {note && <p className="mt-3 mb-0 text-xs text-muted">{note}</p>}
     </div>
   );
 }

@@ -4,7 +4,7 @@
  *   uploads/{id}/chunks/{n} { data }    n = 0..9, each ≤ 700,000 characters
  * Photos are shrunk first (longest side 1600 px, JPEG) so they stay small.
  */
-export const CHUNK = 700000;
+const CHUNK = 700000;
 export const MAX_FILE = 5 * 1024 * 1024;
 export const okFileType = (f) => ['application/pdf', 'image/jpeg', 'image/png'].includes(f?.type);
 

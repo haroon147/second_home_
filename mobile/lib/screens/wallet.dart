@@ -90,14 +90,11 @@ class _WalletScreenState extends State<WalletScreen> {
           final all = earnings(paid);
           final e = all.firstWhere((x) => x.period.key == picked);
           final list = paid.where((b) => e.period.has(b.date)).toList();
-          num clinic = 0, bank = 0;
+          final byMethod = {for (final m in payMethods.keys) m: 0 as num};
           final byDoctor = <String, (num, int)>{};
           for (final b in list) {
-            if (b.paymentMethod == 'bank') {
-              bank += b.fee;
-            } else {
-              clinic += b.fee;
-            }
+            final m = payMethods.containsKey(b.paymentMethod) ? b.paymentMethod : 'clinic';
+            byMethod[m] = byMethod[m]! + b.fee;
             final cur = byDoctor[b.doctorName] ?? (0, 0);
             byDoctor[b.doctorName] = (cur.$1 + b.fee, cur.$2 + 1);
           }
@@ -111,8 +108,12 @@ class _WalletScreenState extends State<WalletScreen> {
             Section('${e.period.label} – how it was paid'),
             Card(
               child: Column(children: [
-                ListTile(leading: const Icon(Icons.storefront_outlined), title: const Text('At the clinic'), trailing: Text(money(clinic), style: const TextStyle(fontWeight: FontWeight.w800))),
-                ListTile(leading: const Icon(Icons.account_balance_outlined), title: const Text('Bank transfer'), trailing: Text(money(bank), style: const TextStyle(fontWeight: FontWeight.w800))),
+                for (final m in payMethods.entries)
+                  ListTile(
+                    leading: Icon(m.value.$2),
+                    title: Text(m.key == 'doctor' && !isAdmin ? 'Straight to my account' : m.value.$1),
+                    trailing: Text(money(byMethod[m.key]!), style: const TextStyle(fontWeight: FontWeight.w800)),
+                  ),
               ]),
             ),
             if (isAdmin) ...[
@@ -140,7 +141,7 @@ class _WalletScreenState extends State<WalletScreen> {
                   for (final b in list)
                     ListTile(
                       title: Text(b.childName, style: const TextStyle(fontWeight: FontWeight.w700)),
-                      subtitle: Text('${niceDate(b.date)} · ${niceTime(b.time)}${isAdmin ? ' · ${b.doctorName}' : ''} · ${b.paymentMethod == 'bank' ? 'bank transfer' : 'at clinic'}'),
+                      subtitle: Text('${niceDate(b.date)} · ${niceTime(b.time)}${isAdmin ? ' · ${b.doctorName}' : ''} · ${payLabel(b.paymentMethod).toLowerCase()}'),
                       trailing: Text(money(b.fee), style: const TextStyle(fontWeight: FontWeight.w800, color: C.leafDeep)),
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => BookingDetail(id: b.id))),
                     ),

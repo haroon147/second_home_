@@ -49,10 +49,18 @@ function FeatureCard({ tint, icon, title, text, to, cta }) {
 }
 
 /** Splits a heading into words so each can be animated (keeps Urdu letters joined inside a word). */
+/** Each word animates in on its own. The last two words stay together, so no word is left alone on a line. */
 function Words({ text, className = '' }) {
-  return text.split(' ').map((w, i) => (
+  const words = text.split(' ');
+  const groups = words.length > 2 ? [...words.slice(0, -2).map((w) => [w]), words.slice(-2)] : words.map((w) => [w]);
+  return groups.map((g, i) => (
     <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-      <span className={`gs-word inline-block ${className}`}>{w}</span>
+      {g.map((w, j) => (
+        <span key={j}>
+          {j > 0 && ' '}
+          <span className={`gs-word inline-block ${className}`}>{w}</span>
+        </span>
+      ))}
       {' '}
     </span>
   ));
@@ -212,7 +220,7 @@ export default function Home() {
               </span>
               {t('home.eyebrow')}
             </span>
-            <h1 className="h1 mb-5 text-[clamp(2.3rem,5.2vw,4rem)]">
+            <h1 className="h1 mb-5 text-[clamp(2.2rem,4.8vw,3.6rem)]">
               <Words text={t('home.title1')} />{' '}
               <span className="relative inline-block">
                 <Words text={t('home.title2')} className="bg-gradient-to-r from-teal via-teal-deep to-lavender bg-clip-text text-transparent" />

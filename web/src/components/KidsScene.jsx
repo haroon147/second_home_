@@ -174,7 +174,7 @@ export default function KidsScene({ label, bubble }) {
       </svg>
 
       {/* speech bubble */}
-      <div className="ks-bubble speech-tail absolute start-[4%] top-[6%] max-w-[200px] rounded-3xl bg-white px-4 py-3 font-head text-[0.95rem] font-semibold shadow-lift ur:text-sm">
+      <div className="ks-bubble speech-tail absolute start-[4%] top-[6%] max-w-[250px] rounded-3xl text-balance bg-white px-4 py-3 font-head text-[0.95rem] font-semibold shadow-lift ur:text-sm">
         {bubble}
       </div>
     </div>

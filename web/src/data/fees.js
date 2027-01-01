@@ -19,7 +19,7 @@ export const packages = [
   {
     id: 'monthly',
     icon: '🗓️',
-    name: { en: 'Monthly therapy package', ur: 'ماہانہ تھراپی پیکج' },
+    name: { en: 'Monthly Therapy Package', ur: 'ماہانہ تھراپی پیکج' },
     price: '[price]',
     features: {
       en: ['[Number] sessions per month', 'Progress review with parents', 'Home activity plan'],
@@ -30,7 +30,7 @@ export const packages = [
     id: 'assessment',
     icon: '🧩',
     featured: true,
-    name: { en: 'Assessment + plan package', ur: 'جانچ + پلان پیکج' },
+    name: { en: 'Assessment + Plan Package', ur: 'جانچ + پلان پیکج' },
     price: '[price]',
     features: {
       en: ['Full developmental assessment', 'Written report', 'Feedback meeting and therapy plan'],
@@ -40,7 +40,7 @@ export const packages = [
   {
     id: 'intensive',
     icon: '🌱',
-    name: { en: 'Intensive ABA package', ur: 'انٹینسیو اے بی اے پیکج' },
+    name: { en: 'Intensive ABA Package', ur: 'انٹینسیو اے بی اے پیکج' },
     price: '[price]',
     features: {
       en: ['[Number] sessions per week', 'Parent training included', 'Monthly progress report'],

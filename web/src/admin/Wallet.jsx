@@ -5,7 +5,7 @@
  */
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { earnings, inPeriod, money, niceDate, niceTime, watchPaid } from './repo';
+import { PAY_METHODS, earnings, inPeriod, money, niceDate, niceTime, payLabel, watchPaid } from './repo';
 import { useServiceNames } from './Bookings';
 import { Card, Empty, Live, PageHead, useWatch } from './ui';
 
@@ -71,7 +71,7 @@ export default function Wallet({ doctorId = null, base, title, sub }) {
               return acc;
             }, {}),
           ).sort((a, b) => b.sum - a.sum);
-          const byMethod = list.reduce((acc, b) => ((acc[b.paymentMethod === 'bank' ? 'bank' : 'clinic'] += Number(b.fee) || 0), acc), { clinic: 0, bank: 0 });
+          const byMethod = list.reduce((acc, b) => ((acc[PAY_METHODS[b.paymentMethod] ? b.paymentMethod : 'clinic'] += Number(b.fee) || 0), acc), { bank: 0, doctor: 0, clinic: 0 });
           return (
             <>
               <EarningsTiles e={e} picked={period} onPick={setPeriod} />
@@ -81,8 +81,12 @@ export default function Wallet({ doctorId = null, base, title, sub }) {
                 <div className="grid content-start gap-5">
                   <Card title={`${p.label} – how it was paid`}>
                     <div className="grid gap-2">
-                      <div className="flex justify-between rounded-2xl bg-cream px-4 py-3"><span>🏠 At the clinic</span><strong>{money(byMethod.clinic)}</strong></div>
-                      <div className="flex justify-between rounded-2xl bg-cream px-4 py-3"><span>🏦 Bank transfer</span><strong>{money(byMethod.bank)}</strong></div>
+                      {Object.entries(PAY_METHODS).map(([m, x]) => (
+                        <div key={m} className="flex justify-between gap-3 rounded-2xl bg-cream px-4 py-3">
+                          <span>{x.icon} {m === 'doctor' && !isAdmin ? 'Straight to my account' : x.label}</span>
+                          <strong>{money(byMethod[m])}</strong>
+                        </div>
+                      ))}
                     </div>
                   </Card>
                   {isAdmin && (
@@ -115,7 +119,7 @@ export default function Wallet({ doctorId = null, base, title, sub }) {
                             <span className="min-w-0 flex-1">
                               <strong className="block truncate">{b.childName} <span className="font-semibold text-muted">· {names[b.service] || b.service}</span></strong>
                               <small className="block truncate text-muted">
-                                {niceDate(b.date)} · {niceTime(b.time)}{isAdmin ? ` · ${b.doctorName}` : ''} · {b.paymentMethod === 'bank' ? 'bank transfer' : 'at clinic'}
+                                {niceDate(b.date)} · {niceTime(b.time)}{isAdmin ? ` · ${b.doctorName}` : ''} · {payLabel(b.paymentMethod).toLowerCase()}
                               </small>
                             </span>
                             <strong className="whitespace-nowrap text-leaf-deep">{money(b.fee)}</strong>

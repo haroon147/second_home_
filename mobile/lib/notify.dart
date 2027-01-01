@@ -64,7 +64,7 @@ class BookingWatcher {
         if (inbox.value.any((x) => x.id == b.id)) continue;
         inbox.value = [b, ...inbox.value];
         Notify.show(b.id.hashCode & 0x7fffffff, 'New booking · ${niceTime(b.time)} ${niceDate(b.date)}',
-            '${b.childName} with ${b.doctorName}${b.paymentMethod == 'bank' ? ' · payment proof attached' : ''}');
+            '${b.childName} with ${b.doctorName}${hasProof(b.paymentMethod) ? ' · payment proof attached' : ''}');
       }
     }, onError: (Object e) => debugPrint('Booking watcher: $e'));
   }
